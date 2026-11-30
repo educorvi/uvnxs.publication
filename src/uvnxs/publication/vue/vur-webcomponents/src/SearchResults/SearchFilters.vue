@@ -61,7 +61,7 @@ function updateSelection(id: SearchFilter['id'], values: string[]) {
           <option v-if="!hideRelevance" value="score" :selected="sortBy === 'score'">
             Relevanz
           </option>
-          <option value="article_id" :selected="sortBy === 'article_id'">Artikel-ID</option>
+          <option value="article_id" :selected="sortBy === 'article_id'">Nummer</option>
           <option value="title" :selected="sortBy === 'title'">Titel</option>
           <option value="pub_date" :selected="sortBy === 'pub_date'">Ausgabedatum</option>
         </select>

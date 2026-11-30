@@ -36,7 +36,7 @@ class VuRSearchView(BrowserView):
         self.no_results_message = "Keine Ergebnisse gefunden."
         self.sort_by = "score"
 
-        self.text = ""  # Dont show landing page text on the search view
+        self.text = _landing_page.text.raw if _landing_page and _landing_page.text else ""
 
         self.query = (self.request.form.get("SearchableText") or "").strip()
         subject = self.request.form.get("Subject", None)

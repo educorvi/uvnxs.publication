@@ -78,7 +78,7 @@ function formatDate(dateString: string) {
 .vur-documents-list__article-id {
   margin: 0;
   color: var(--dguv-text-secondary, #555);
-  font: var(--font-s-bold, 700 0.875rem/1.5 "Source Sans 3");
+  font: var(--font-m-bold, 700 1rem/1.5 "Source Sans 3");
 }
 
 .vur-documents-list__title {

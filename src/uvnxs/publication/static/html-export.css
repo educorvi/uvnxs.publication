@@ -50,9 +50,17 @@ body:has(.article-shell) *:has(.article-shell) {
 
 .article-toc .metadata-title {
   font: var(--font-s-bold);
-  text-transform: uppercase;
   color: var(--dguv-text-secondary);
   margin-bottom: var(--space-s);
+}
+
+.article-toc .metadata-title * {
+  font: inherit;
+  color: inherit;
+}
+
+.article-toc .metadata-title .toc-header {
+  display: none;
 }
 
 .article-toc ul {
@@ -114,17 +122,38 @@ body:has(.article-shell) *:has(.article-shell) {
 .article-header .article-id {
   color: var(--dguv-text-secondary);
   font: var(--font-m-bold);
+  margin-bottom: var(--space-xxs);
+}
+
+.article-header .journal-subtitle {
+  color: var(--dguv-text-secondary);
+  font: var(--font-m-bold);
+  margin-bottom: var(--space-xxs);
 }
 
 .article-header .article-title {
-  margin: var(--space-m) 0;
+  margin: var(--space-l) 0 var(--space-s);
   font: var(--font-h1);
 }
 
 .article-header .article-subtitle {
-  margin: var(--space-m) 0 var(--space-l);
+  margin: var(--space-s) 0 var(--space-l);
   font: var(--font-xxl);
   color: var(--dguv-text-secondary);
+}
+
+.article-header .pub-dates {
+  display: flex;
+  gap: var(--space-m);
+}
+
+@media (max-width: 48rem) {
+  .article-header .pub-dates {
+    flex-direction: column;
+  }
+  .article-header .pub-dates span[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* =================================================== */
@@ -197,51 +226,37 @@ button.open-toc:hover {
   margin-bottom: var(--space-l2);
 }
 
-.article-metadata dd {
+.article-metadata .meta + .meta {
+  border-top: 1px solid var(--dguv-border);
+}
+
+.article-metadata .meta {
+  display: flex;
+  gap: var(--space-s);
+  padding: var(--space-sm) var(--space-m);
+}
+
+.article-metadata .meta {
+  flex-direction: column;
+}
+
+@media (min-width: 48rem) {
+  .article-metadata .meta.meta-row {
+    flex-direction: row;
+  }
+}
+
+.article-metadata .meta > * {
   margin: 0;
+}
+
+.article-metadata .meta .metadata-title {
+  font: var(--font-m-bold);
+  color: var(--dguv-text-secondary);
 }
 
 .article-metadata a {
   color: var(--dguv-text);
-}
-
-.article-metadata div[data-meta-field] {
-  padding: var(--space-sm);
-}
-
-.article-metadata div[data-meta-field]:not(:last-child) {
-  border-bottom: 1px solid var(--dguv-border);
-}
-
-.article-metadata div[data-meta-field="journal-title-group"] * {
-  font: var(--font-m-bold);
-}
-
-.article-metadata div[data-meta-field="journal-title-group"] dd,
-.article-metadata div[data-meta-field="pub-dates"] dd {
-  display: flex;
-  gap: var(--space-m);
-}
-
-@media (max-width: 48rem) {
-  .article-metadata div[data-meta-field="journal-title-group"] dd,
-  .article-metadata div[data-meta-field="pub-dates"] dd {
-    flex-direction: column;
-  }
-  .article-metadata div[data-meta-field="journal-title-group"] dd span[aria-hidden="true"],
-  .article-metadata div[data-meta-field="pub-dates"] dd span[aria-hidden="true"] {
-    display: none;
-  }
-}
-
-.article-metadata .metadata-title {
-  font: var(--font-s-bold);
-  text-transform: uppercase;
-  color: var(--dguv-text-secondary);
-  margin-bottom: var(--space-s);
-}
-
-.article-metadata a {
   font: inherit;
   vertical-align: baseline;
 }
@@ -338,6 +353,10 @@ button.open-toc:hover {
 .article-content .section[data-sec-type=_1Ueberschrift5] > :nth-child(1 of .title) *,
 .article-content .section[data-sec-type=_1Ueberschrift6] > :nth-child(1 of .title),
 .article-content .section[data-sec-type=_1Ueberschrift6] > :nth-child(1 of .title) *,
+.article-content .section[data-sec-type=_4octextparaPrologZwischenueberschrift] > :nth-child(1 of .title),
+.article-content .section[data-sec-type=_4octextparaPrologZwischenueberschrift] > :nth-child(1 of .title) *,
+.article-content p[data-content-type=_1UnterUeberschrift],
+.article-content p[data-content-type=_1UnterUeberschrift] *,
 .article-content .section > h6.title,
 .article-content .section > h6.title * {
   margin: var(--space-m) 0 var(--space-s);
@@ -362,15 +381,10 @@ button.open-toc:hover {
 
 /* =========== Special headings with type ============ */
 
-.article-content .section[data-sec-type=_4octextparaPrologZwischenueberschrift] > :nth-child(1 of .title),
-.article-content .section[data-sec-type=_4octextparaPrologZwischenueberschrift] > :nth-child(1 of .title) * {
-  font: var(--font-l-bold);
-}
-
-.article-content p[data-content-type=_1UnterUeberschrift],
-.article-content p[data-content-type=_1UnterUeberschrift] * {
-  font: var(--font-l-bold);
-  font-size: calc(1em + 1pt);
+.article-content p[data-content-type=_4octextpara_Anleser],
+.article-content p[data-content-type=_4octextpara_Anleser] * {
+  font-weight: 600;
+  color: var(--dguv-secondary);
 }
 
 .article-content .section[data-sec-type=_4octextparaUeberschrift3BR] > :nth-child(1 of .title),
@@ -384,7 +398,7 @@ button.open-toc:hover {
 .article-content .section[data-sec-type=_4octextparaUeberschrift3BR] > :nth-child(1 of .title),
 .article-content .section[data-sec-type=_4octextparaUeberschrift4BR] > :nth-child(1 of .title) {
   background: var(--dguv-green);
-  padding: var(--space-m);
+  padding: var(--space-s) var(--space-m);
 }
 
 /* =================================================== */
@@ -398,12 +412,12 @@ button.open-toc:hover {
 }
 
 .article-content .boxed-text > .boxed-text-content {
-  padding: var(--space-l);
+  padding: var(--space-m);
 }
 
 .article-content .boxed-text > .caption {
   margin-bottom: 0;
-  padding: var(--space-m) var(--space-l);
+  padding: var(--space-s) var(--space-m);
 }
 
 .article-content .boxed-text > .caption * {
@@ -411,20 +425,20 @@ button.open-toc:hover {
 }
 
 .article-content .boxed-text--has-icon {
-    position: relative;
-    margin-top: calc(var(--space-l) + 0.5 * 5cqw);
+  position: relative;
+  margin-top: calc(var(--space-l) + 0.5 * 5%);
 }
 
 .article-content .boxed-text--has-icon > .caption > .title > img.image-size-icon:first-child {
-    position: absolute;
-    left: var(--space-m);
-    top: 0;
-    transform: translateY(-50%);
-    z-index: 2;
+  position: absolute;
+  left: var(--space-m);
+  top: 0;
+  transform: translateY(-50%);
+  z-index: 2;
 }
 
 .article-content .boxed-text--has-icon > .caption > .title {
-    padding-left: calc(2 * var(--space-m) + 5cqw - var(--space-l));
+  padding-left: calc(2 * var(--space-m) + 5% - var(--space-m));
 }
 
 /* ============= Default - oct_ext_Blau ============== */
@@ -602,10 +616,6 @@ button.open-toc:hover {
 
 /* ===================== Colors ====================== */
 
-.article-content .table-wrap table tbody tr.even {
-  background: var(--dguv-background-light);
-}
-
 .article-content .table-wrap table th,
 .article-content .table-wrap table[style=_4octextparaTabelleKopfblau] th,
 .article-content .table-wrap table[style=_4octextparaTabelleKopfSpalte1blau] th,
@@ -669,24 +679,20 @@ button.open-toc:hover {
 
 /* ============= Relative image sizes ================ */
 
-.article-content {
-  container-type: inline-size;
-}
-
 .article-content img.image-size-icon {
-  width: 5cqw;
+  width: 5%;
 }
 
 .article-content img.image-size-small {
-  width: 25cqw;
+  width: 25%;
 }
 
 .article-content img.image-size-medium {
-  width: 50cqw;
+  width: 50%;
 }
 
 .article-content img.image-size-large {
-  width: 100cqw;
+  width: 100%;
 }
 
 .article-content img {
@@ -700,27 +706,29 @@ button.open-toc:hover {
 
 .article-content .list {
   margin-bottom: var(--space-l);
+  padding-left: var(--space-l);
 }
 
 .article-content .list .list {
   margin-bottom: 0;
 }
 
-.article-content :is(ul.list, ol.list) {
-  padding-left: var(--space-l);
-}
-
-.article-content :is(ul.list, ol.list) > li {
+.article-content .list > li {
   padding-left: var(--space-s);
   margin-block: var(--space-xs);
 }
 
-.article-content :is(ul.list, ol.list) > li > p {
+.article-content .list > li > p {
   margin-block: 0;
 }
 
 .article-content ul.list {
   list-style-type: disc !important;
+}
+
+.article-content :is(ul.list, ol.list) ul.list,
+.article-content .freie-liste .list-item ul.list {
+  list-style-type: "\2013  " !important;
 }
 
 .article-content ol.list {
@@ -877,7 +885,7 @@ button.open-toc:hover {
 .article-content p,
 .article-content div.div-p {
   margin-top: 0;
-  margin-bottom: var(--space-m);
+  margin-bottom: var(--space-s);
 }
 
 .article-content ol,

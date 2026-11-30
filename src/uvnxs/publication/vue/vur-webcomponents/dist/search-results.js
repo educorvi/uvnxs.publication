@@ -3158,7 +3158,7 @@ var Oo = { class: "vur-documents-list__item" }, ko = ["href"], Ao = { class: "vu
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, Bo = /*#__PURE__*/ zo(Ro, [["__scopeId", "data-v-06bb0d46"]]);
+}, Bo = /*#__PURE__*/ zo(Ro, [["__scopeId", "data-v-00bdb243"]]);
 // src/components/load-dguv-components.ts
 async function Vo() {
 	await import("./dguv-elements-NFR3qj8_.js"), await customElements.whenDefined("dguv-multi-select");
@@ -3281,7 +3281,7 @@ var Ho = ["id", "for"], Uo = [
 			Z("option", {
 				value: "article_id",
 				selected: r.value === "article_id"
-			}, "Artikel-ID", 8, ts),
+			}, "Nummer", 8, ts),
 			Z("option", {
 				value: "title",
 				selected: r.value === "title"
@@ -3292,7 +3292,7 @@ var Ho = ["id", "for"], Uo = [
 			}, "Ausgabedatum", 8, rs)
 		], 512), [[_o, r.value]])])])]));
 	}
-}), [["__scopeId", "data-v-e2be9fd1"]]);
+}), [["__scopeId", "data-v-a484c582"]]);
 // src/helpers.ts
 function as(e, t) {
 	return t.some((t) => e.includes(t));
@@ -3365,9 +3365,9 @@ var os = {
 				sachgebiet: o.map((e) => e.name)
 			};
 		}), s = {
-			rubrik: "Rubrik",
-			fachbereich: "Fachbereich",
-			sachgebiet: "Sachgebiet"
+			rubrik: "Kategorie",
+			fachbereich: "Branche",
+			sachgebiet: "Thema"
 		}, c = Ca(() => Ko.filter((e) => e !== "rubrik" || t.rubrikenOptions !== void 0).map((e) => ({
 			id: e,
 			label: s[e],
