@@ -35,7 +35,6 @@
               "
       >
       </script>
-      </script>
       <script defer=""
               tal:attributes="
                 src string:${context/portal_url}/++resource++uvnxs.publication/js/html-export-toc.js;
