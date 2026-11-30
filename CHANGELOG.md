@@ -9,6 +9,24 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a57 (2026-11-30)
+
+
+### Bug fixes:
+
+- update styles for special headings [#10091a4](https://github.com/educorvi/uvnxs.publication/issues/10091a4)
+- adjust padding for boxed text and section titles [#a5094a6](https://github.com/educorvi/uvnxs.publication/issues/a5094a6)
+- update image sizing to use percentage units instead of cqw [#312918b](https://github.com/educorvi/uvnxs.publication/issues/312918b)
+- adapt styles for new header and metadata [#609c765](https://github.com/educorvi/uvnxs.publication/issues/609c765)
+- display article-id as toc header [#c284e23](https://github.com/educorvi/uvnxs.publication/issues/c284e23)
+- remove zebra coloring of tables [#d63bfdd](https://github.com/educorvi/uvnxs.publication/issues/d63bfdd)
+- update color variables for primary light and red light themes [#99dc4eb](https://github.com/educorvi/uvnxs.publication/issues/99dc4eb)
+- remove redundant closing script tag in jats_html_view.pt [#d4e0ae4](https://github.com/educorvi/uvnxs.publication/issues/d4e0ae4)
+- set nested ul list-style-type to dashes [#d3f3f19](https://github.com/educorvi/uvnxs.publication/issues/d3f3f19)
+- display landing page text in search view if available [#7e1d006](https://github.com/educorvi/uvnxs.publication/issues/7e1d006)
+- remove uppercase transformation from metadata table [#98e34d0](https://github.com/educorvi/uvnxs.publication/issues/98e34d0)
+- update Search labels and font-size [#3617836](https://github.com/educorvi/uvnxs.publication/issues/3617836)
+
 ## 1.0.0a56 (2026-11-26)
 
 
