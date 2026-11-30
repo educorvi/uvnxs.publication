@@ -89,7 +89,7 @@ const filterOptions = computed(() => {
   };
 })
 
-const filterLabels = {rubrik: 'Rubrik', fachbereich: 'Fachbereich', sachgebiet: 'Sachgebiet'}
+const filterLabels = {rubrik: 'Kategorie', fachbereich: 'Branche', sachgebiet: 'Thema'}
 const filters = computed<SearchFilter[]>(() =>
   filterIds
     .filter((id) => id !== 'rubrik' || props.rubrikenOptions !== undefined)
