@@ -55,6 +55,15 @@ body:has(.article-shell) *:has(.article-shell) {
   margin-bottom: var(--space-s);
 }
 
+.article-toc .metadata-title * {
+  font: inherit;
+  color: inherit;
+}
+
+.article-toc .metadata-title .toc-header {
+  display: none;
+}
+
 .article-toc ul {
   list-style: none;
   padding-left: var(--space-m);
