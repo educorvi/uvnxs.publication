@@ -50,7 +50,6 @@ body:has(.article-shell) *:has(.article-shell) {
 
 .article-toc .metadata-title {
   font: var(--font-s-bold);
-  text-transform: uppercase;
   color: var(--dguv-text-secondary);
   margin-bottom: var(--space-s);
 }
@@ -245,7 +244,6 @@ button.open-toc:hover {
 
 .article-metadata .metadata-title {
   font: var(--font-s-bold);
-  text-transform: uppercase;
   color: var(--dguv-text-secondary);
   margin-bottom: var(--space-s);
 }
