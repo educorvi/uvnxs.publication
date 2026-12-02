@@ -622,6 +622,7 @@ button.open-toc:hover {
 .article-content .table-wrap table th *,
 .article-content .table-wrap table td:first-of-type * {
   color: inherit;
+  text-decoration-color: inherit;
 }
 
 /* =================================================== */
