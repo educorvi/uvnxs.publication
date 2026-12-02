@@ -89,7 +89,11 @@ body:has(.article-shell) *:has(.article-shell) {
 }
 
 .article-toc a:hover {
-  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-position: from-font;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: auto;
 }
 
 .article-toc a:focus-visible {
@@ -874,4 +878,15 @@ button.open-toc:hover {
   color: var(--dguv-primary);
   font: inherit;
   vertical-align: baseline;
+  text-decoration-line: underline;
+  text-decoration-color: var(--dguv-primary);
+  text-decoration-thickness: 1px;
+  text-underline-position: from-font;
+  text-underline-offset: 2px;
+  text-decoration-skip-ink: auto;
+  transition: none;
+}
+
+.article-content a:hover {
+  text-decoration-thickness: 2px;
 }
