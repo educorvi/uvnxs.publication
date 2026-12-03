@@ -9,6 +9,16 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a58 (2026-12-03)
+
+
+### Bug fixes:
+
+- link styling [#5c5d6a3](https://github.com/educorvi/uvnxs.publication/issues/5c5d6a3)
+- update table styling for layout tables [#c4e220f](https://github.com/educorvi/uvnxs.publication/issues/c4e220f)
+- remove styling for splitted sections [#3cef74d](https://github.com/educorvi/uvnxs.publication/issues/3cef74d)
+- link styling in tables [#7223699](https://github.com/educorvi/uvnxs.publication/issues/7223699)
+
 ## 1.0.0a57 (2026-11-30)
 
 
