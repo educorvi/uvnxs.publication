@@ -7,9 +7,11 @@ from .views.common import get_api_client
 from Acquisition import aq_parent
 from DateTime import DateTime
 from plone import api
+from plone.api.exc import InvalidParameterError
 from plone.app.versioningbehavior.utils import get_change_note
 from plone.rest.interfaces import IAPIRequest
 from uvnxs.publication import logger
+from z3c.relationfield.interfaces import IRelationBrokenEvent
 from zope.globalrequest import getRequest
 
 import jats_importexport_client
@@ -94,8 +96,16 @@ def article_ancestor_change_handler(obj, event):
     while current_obj is not None:
         if IArticle.providedBy(current_obj):
             # clear the export cache for the Article ancestor if not suppressed
-            if not suppress_invalidation:
-                path = api.content.get_path(current_obj, relative=True)
+            if not suppress_invalidation or IRelationBrokenEvent.providedBy(event):
+                try:
+                    path = api.content.get_path(current_obj, relative=True)
+                except InvalidParameterError as exc:
+                    if not IRelationBrokenEvent.providedBy(event):
+                        logger.error(f"Invalid parameter for path of {current_obj}: {exc}")
+                        return
+                    else:
+                        logger.warning(f"Relation broken for {current_obj}: {exc}")
+                        return
                 try:
                     api_instance = jats_importexport_client.CacheManagementApi(get_api_client())
                     api_instance.clear_export_cache(path=path)
