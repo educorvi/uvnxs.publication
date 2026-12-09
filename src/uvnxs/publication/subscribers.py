@@ -28,20 +28,18 @@ def create_body_in_article(article, event):
         return
 
     body = None
-    types = ("Body",)
-    titles = (_("Body"),)
+    body_type = "Body"
+    title = "Textkörper"
+    id_field = "textkoerper"
+
     # Create Body objects if they don't exist
-    for i in range(len(types)):
-        sub_type = types[i]
-        if not any(getattr(item, "portal_type", None) == sub_type for item in article.objectValues()):
-            article_child = api.content.create(
-                container=article,
-                type=sub_type,
-                title=titles[i],
-                id=sub_type.lower(),
-            )
-            if sub_type == "Body":
-                body = article_child
+    if not any(getattr(item, "portal_type", None) == body_type for item in article.objectValues()):
+        body = api.content.create(
+            container=article,
+            type=body_type,
+            title=title,
+            id=id_field,
+        )
 
     if body is not None and request is not None:
         request.response.redirect(f"{body.absolute_url()}")
