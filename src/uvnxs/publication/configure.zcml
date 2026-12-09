@@ -46,6 +46,13 @@
       handler="uvnxs.publication.subscribers.create_body_in_article"
       />
 
+  <!-- Recreate hidden related articles and translations fields on delete of a referenced article-->
+  <subscriber
+      for="uvnxs.publication.content.article.IArticle
+           OFS.interfaces.IObjectWillBeRemovedEvent"
+      handler="uvnxs.publication.subscribers.recreate_hidden_fields_on_delete"
+      />
+
   <!-- Allow only one of each singleton child type in an Article -->
   <adapter
       factory=".constraints.ArticleConstrainTypes"
