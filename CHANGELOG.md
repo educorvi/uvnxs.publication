@@ -9,6 +9,24 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a60 (2026-12-09)
+
+
+### New features:
+
+- recreate hidden fields on delete of referenced articles / translations [#4c7e30a](https://github.com/educorvi/uvnxs.publication/issues/4c7e30a)
+
+
+### Bug fixes:
+
+- jats list view error on empty subtitle [#bb4f6d6](https://github.com/educorvi/uvnxs.publication/issues/bb4f6d6)
+- body auto creation correct title [#77d35e0](https://github.com/educorvi/uvnxs.publication/issues/77d35e0)
+
+
+### Internal:
+
+- format and lint [#43d5299](https://github.com/educorvi/uvnxs.publication/issues/43d5299)
+
 ## 1.0.0a59 (2026-12-09)
 
 
