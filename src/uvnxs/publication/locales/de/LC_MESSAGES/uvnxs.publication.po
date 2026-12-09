@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-23 13:33+0000\n"
+"POT-Creation-Date: 2026-12-08 09:48+0000\n"
 "PO-Revision-Date: 2026-05-15 16:14+0200\n"
 "Last-Translator: Julian Pollinger <EMAIL@ADDRESS>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -22,9 +22,9 @@ msgstr ""
 msgid "A document for the Bundesanstalt für Arbeitsschutz und Arbeitsmedizin"
 msgstr "Ein Dokument für die Bundesanstalt für Arbeitsschutz und Arbeitsmedizin"
 
-#: uvnxs/publication/content/article.py:373
+#: uvnxs/publication/content/article.py:375
 msgid "Abstracts"
-msgstr ""
+msgstr "Kurzbeschreibungen"
 
 #: uvnxs/publication/content/baua_document.py:23
 msgid "Additional Information"
@@ -64,28 +64,28 @@ msgstr "Wendet das uvnxs.publication 1020-Upgrade an."
 
 #: uvnxs/publication/profiles/default/types/Article.xml
 msgid "Article"
-msgstr "Artikel"
+msgstr "Publikation"
 
-#: uvnxs/publication/content/article.py:274
+#: uvnxs/publication/content/article.py:276
 msgid "Article Categories"
 msgstr ""
 
-#: uvnxs/publication/content/article.py:234
+#: uvnxs/publication/content/article.py:237
 #: uvnxs/publication/views/jats_list_view.pt:13
 msgid "Article ID"
-msgstr "Artikel-ID"
+msgstr "Regelwerksnummer (Publikations-ID)"
 
-#: uvnxs/publication/content/article.py:219
+#: uvnxs/publication/content/article.py:222
 msgid "Article Metadata"
-msgstr "Artikel-Metadaten"
+msgstr "Publikations-Metadaten"
 
-#: uvnxs/publication/content/article.py:240
+#: uvnxs/publication/content/article.py:243
 msgid "Article Subtitle"
-msgstr "Artikel-Untertitel"
+msgstr "Untertitel"
 
 #: uvnxs/publication/profiles/default/types/Article.xml
 msgid "Article of a JATS Document"
-msgstr "Artikel eines JATS-Dokuments"
+msgstr "Publikation eines JATS-Dokuments"
 
 #: uvnxs/publication/profiles/default/types/ArticleMedia.xml
 #: uvnxs/publication/profiles/to_1017/types/ArticleMedia.xml
@@ -97,7 +97,7 @@ msgstr "Medien"
 msgid "ArticleMedia Container of a JATS Document"
 msgstr "Medien für ein JATS-Dokument"
 
-#: uvnxs/publication/content/article.py:247
+#: uvnxs/publication/content/article.py:250
 msgid "Author Surname"
 msgstr "Nachname des Autors"
 
@@ -113,15 +113,15 @@ msgstr "Schlussteil eines JATS-Dokuments"
 msgid "BauaDocument"
 msgstr "Baua-Dokument"
 
-#: uvnxs/publication/content/article.py:425
+#: uvnxs/publication/content/article.py:431
 msgid "Beschreibender Typ"
 msgstr "Beschreibender Typ"
 
-#: uvnxs/publication/content/article.py:455
+#: uvnxs/publication/content/article.py:461
 msgid "Bildnachweis"
 msgstr "Bildnachweis"
 
-#: uvnxs/publication/content/article.py:431
+#: uvnxs/publication/content/article.py:437
 msgid "Bisherige Bestellnummer"
 msgstr "Bisherige Bestellnummer"
 
@@ -134,19 +134,15 @@ msgstr "Textkörper"
 msgid "Body of a JATS Document"
 msgstr "Textkörper eines JATS-Dokuments"
 
-#: uvnxs/publication/content/article.py:268
-msgid "Canonical URL. JATS XML: self-uri"
-msgstr "Kanonische URL. JATS XML: self-uri"
-
-#: uvnxs/publication/content/article.py:485
+#: uvnxs/publication/content/article.py:515
 msgid "Categorization"
 msgstr "Kategorisierung"
 
-#: uvnxs/publication/content/article.py:260
+#: uvnxs/publication/content/article.py:263
 msgid "Co-Author Affiliation"
 msgstr "Zugehörigkeit des Co-Autors"
 
-#: uvnxs/publication/content/article.py:253
+#: uvnxs/publication/content/article.py:256
 msgid "Co-Author Surname"
 msgstr "Nachname des Co-Autors"
 
@@ -158,51 +154,23 @@ msgstr "Inhalt"
 msgid "Content View"
 msgstr "Inhaltsansicht"
 
-#: uvnxs/publication/content/article.py:349
+#: uvnxs/publication/content/article.py:351
 msgid "Copyright"
 msgstr "Urheberrecht"
 
-#: uvnxs/publication/content/article.py:363
+#: uvnxs/publication/content/article.py:365
 msgid "Copyright Holder"
-msgstr "Urheberrechtsinhaber"
+msgstr "Name des Urheberrechtsinhabers"
 
-#: uvnxs/publication/content/article.py:357
+#: uvnxs/publication/content/article.py:359
 msgid "Copyright Statement"
 msgstr "Urheberrechtserklärung"
 
-#: uvnxs/publication/content/article.py:334
+#: uvnxs/publication/content/article.py:336
 msgid "Correction Year"
 msgstr "Korrekturjahr"
 
-#: uvnxs/publication/content/article.py:426
-msgid "Corresponds to custom-meta 'Beschreibender Typ' in JATS XML."
-msgstr "Entspricht custom-meta 'Beschreibender Typ' im JATS XML."
-
-#: uvnxs/publication/content/article.py:456
-msgid "Corresponds to custom-meta 'Bildnachweis' in JATS XML."
-msgstr "Entspricht custom-meta 'Bildnachweis' im JATS XML."
-
-#: uvnxs/publication/content/article.py:432
-msgid "Corresponds to custom-meta 'Bisherige Bestellnummer' in JATS XML."
-msgstr "Entspricht custom-meta 'Bisherige Bestellnummer' im JATS XML."
-
-#: uvnxs/publication/content/article.py:444
-msgid "Corresponds to custom-meta 'Fachbereich' in JATS XML."
-msgstr "Entspricht custom-meta 'Fachbereich' im JATS XML."
-
-#: uvnxs/publication/content/article.py:438
-msgid "Corresponds to custom-meta 'Organisationseinheit' in JATS XML."
-msgstr "Entspricht custom-meta 'Organisationseinheit' im JATS XML."
-
-#: uvnxs/publication/content/article.py:450
-msgid "Corresponds to custom-meta 'Sachgebiet' in JATS XML."
-msgstr "Entspricht custom-meta 'Sachgebiet' im JATS XML."
-
-#: uvnxs/publication/content/article.py:462
-msgid "Corresponds to custom-meta 'Überschriften mit Nummerierung' in JATS XML."
-msgstr "Entspricht custom-meta 'Überschriften mit Nummerierung' im JATS XML."
-
-#: uvnxs/publication/content/article.py:412
+#: uvnxs/publication/content/article.py:414
 msgid "DGUV Metadata"
 msgstr "DGUV-Metadaten"
 
@@ -210,15 +178,23 @@ msgstr "DGUV-Metadaten"
 msgid "Download PDF"
 msgstr "Ansichts-PDF"
 
+#: uvnxs/publication/content/article.py:165
+msgid "Empty Element [JATS XML: journal-meta/issn]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:141
+msgid "Empty Element [JATS XML: journal-meta/journal-id]"
+msgstr ""
+
 #: uvnxs/publication/content/common.py:50
 msgid "Equals to content in the XML."
 msgstr "Entspricht content im XML."
 
 #: uvnxs/publication/views/jats_html_view.py:99
 msgid "Error while exporting the article to HTML."
-msgstr "Fehler beim Exportieren des Artikels zu HTML."
+msgstr "Fehler beim Exportieren der Publikation zu HTML."
 
-#: uvnxs/publication/content/article.py:443
+#: uvnxs/publication/content/article.py:449
 msgid "Fachbereich"
 msgstr "Fachbereich"
 
@@ -234,6 +210,10 @@ msgstr ""
 msgid "Front of a JATS Document"
 msgstr ""
 
+#: uvnxs/publication/content/article.py:122
+msgid "General Metadata"
+msgstr "Übergreifende Metadaten"
+
 #: uvnxs/publication/profiles/default/types/Glossary.xml
 #: uvnxs/publication/profiles/to_1019/types/Glossary.xml
 msgid "Glossary"
@@ -244,19 +224,19 @@ msgstr "Glossar"
 msgid "Glossary of a JATS Document. Glossaries are displayed or exported at the end of a section or appendix; in other containers, they appear at their position in the content."
 msgstr "Glossar eines JATS-Dokuments. In einem Abschnitt oder einem Anhang werden Glossare am Ende dargestellt oder exportiert; ansonsten an ihrer eigentlichen Position."
 
-#: uvnxs/publication/content/article.py:469
+#: uvnxs/publication/content/article.py:499
 msgid "HTML Content Revision"
 msgstr ""
 
-#: uvnxs/publication/content/article.py:162
+#: uvnxs/publication/content/article.py:164
 msgid "ISSN"
 msgstr "ISSN"
 
-#: uvnxs/publication/content/article.py:328
+#: uvnxs/publication/content/article.py:330
 msgid "Initial Publication Year"
 msgstr "Jahr der Erstveröffentlichung"
 
-#: uvnxs/publication/content/article.py:476
+#: uvnxs/publication/content/article.py:506
 msgid "JATS Content Revision"
 msgstr ""
 
@@ -276,141 +256,17 @@ msgstr "JATS-Liste"
 msgid "JATS View"
 msgstr "JATS-Ansicht"
 
-#: uvnxs/publication/content/article.py:392
-msgid "JATS XML: abstract (abstract-type=short) / p"
-msgstr "JATS XML: abstract (abstract-type=short) / p"
-
-#: uvnxs/publication/content/article.py:385
-msgid "JATS XML: abstract (abstract-type=short) / title"
-msgstr "JATS XML: abstract (abstract-type=short) / title"
-
-#: uvnxs/publication/content/article.py:404
-msgid "JATS XML: abstract (abstract-type=summary) / p"
-msgstr "JATS XML: abstract (abstract-type=summary) / p"
-
-#: uvnxs/publication/content/article.py:398
-msgid "JATS XML: abstract (abstract-type=summary) / title"
-msgstr "JATS XML: abstract (abstract-type=summary) / title"
-
-#: uvnxs/publication/content/article.py:275
-msgid "JATS XML: article-categories"
-msgstr ""
-
-#: uvnxs/publication/content/article.py:235
-msgid "JATS XML: article-id (pub-id-type=publisher-id)"
-msgstr "JATS XML: article-id (pub-id-type=publisher-id)"
-
-#: uvnxs/publication/content/article.py:248
-msgid "JATS XML: contrib (contrib-type=Autor) / name / surname"
-msgstr "JATS XML: contrib (contrib-type=Autor) / name / surname"
-
-#: uvnxs/publication/content/article.py:261
-msgid "JATS XML: contrib (contrib-type=Co-Autor) / aff"
-msgstr "JATS XML: contrib (contrib-type=Co-Autor) / aff"
-
-#: uvnxs/publication/content/article.py:254
-msgid "JATS XML: contrib (contrib-type=Co-Autor) / name / surname"
-msgstr "JATS XML: contrib (contrib-type=Co-Autor) / name / surname"
-
-#: uvnxs/publication/content/article.py:335
-msgid "JATS XML: history/date (date-type=correction) / year"
-msgstr "JATS XML: history/date (date-type=correction) / year"
-
-#: uvnxs/publication/content/article.py:329
-msgid "JATS XML: history/date (date-type=initial-publication) / year"
-msgstr "JATS XML: history/date (date-type=initial-publication) / year"
-
-#: uvnxs/publication/content/article.py:341
-msgid "JATS XML: history/date (date-type=latest-version) / year"
-msgstr "JATS XML: history/date (date-type=latest-version) / year"
-
-#: uvnxs/publication/content/article.py:163
-msgid "JATS XML: issn"
-msgstr "JATS XML: issn"
-
 #: uvnxs/publication/content/article.py:140
-msgid "JATS XML: journal-id"
-msgstr "JATS XML: journal-id"
-
-#: uvnxs/publication/content/article.py:156
-msgid "JATS XML: journal-title-group/journal-subtitle"
-msgstr "JATS XML: journal-title-group/journal-subtitle"
-
-#: uvnxs/publication/content/article.py:148
-msgid "JATS XML: journal-title-group/journal-title"
-msgstr "JATS XML: journal-title-group/journal-title"
-
-#: uvnxs/publication/content/article.py:364
-msgid "JATS XML: permissions/copyright-holder"
-msgstr "JATS XML: permissions/copyright-holder"
-
-#: uvnxs/publication/content/article.py:358
-msgid "JATS XML: permissions/copyright-statement"
-msgstr "JATS XML: permissions/copyright-statement"
-
-#: uvnxs/publication/content/article.py:323
-msgid "JATS XML: pub-date (date-type=AktualisierteFassung)"
-msgstr "JATS XML: pub-date (date-type=AktualisierteFassung)"
-
-#: uvnxs/publication/content/article.py:317
-msgid "JATS XML: pub-date (date-type=Ausgabedatum)"
-msgstr "JATS XML: pub-date (date-type=Ausgabedatum)"
-
-#: uvnxs/publication/content/article.py:181
-msgid "JATS XML: publisher/publisher-loc/addr-line"
-msgstr "JATS XML: publisher/publisher-loc/addr-line"
-
-#: uvnxs/publication/content/article.py:193
-msgid "JATS XML: publisher/publisher-loc/city"
-msgstr "JATS XML: publisher/publisher-loc/city"
-
-#: uvnxs/publication/content/article.py:205
-msgid "JATS XML: publisher/publisher-loc/email"
-msgstr "JATS XML: publisher/publisher-loc/email"
-
-#: uvnxs/publication/content/article.py:175
-msgid "JATS XML: publisher/publisher-loc/institution"
-msgstr "JATS XML: publisher/publisher-loc/institution"
-
-#: uvnxs/publication/content/article.py:199
-msgid "JATS XML: publisher/publisher-loc/phone"
-msgstr "JATS XML: publisher/publisher-loc/phone"
-
-#: uvnxs/publication/content/article.py:187
-msgid "JATS XML: publisher/publisher-loc/postal-code"
-msgstr "JATS XML: publisher/publisher-loc/postal-code"
-
-#: uvnxs/publication/content/article.py:211
-msgid "JATS XML: publisher/publisher-loc/uri"
-msgstr "JATS XML: publisher/publisher-loc/uri"
-
-#: uvnxs/publication/content/article.py:169
-msgid "JATS XML: publisher/publisher-name"
-msgstr "JATS XML: publisher/publisher-name"
-
-#: uvnxs/publication/content/article.py:241
-msgid "JATS XML: title-group/subtitle (one per line)"
-msgstr "JATS XML: title-group/subtitle (ein Untertitel pro Zeile)"
-
-#: uvnxs/publication/content/article.py:112
-msgid "JATS XML: xml:lang attribute of the article"
-msgstr "JATS XML: xml:lang-Attribut des Artikels"
-
-#: uvnxs/publication/content/article.py:139
 msgid "Journal ID"
 msgstr "Zeitschriften-ID"
 
-#: uvnxs/publication/content/article.py:121
-msgid "Journal Metadata"
-msgstr "Zeitschriften-Metadaten"
-
-#: uvnxs/publication/content/article.py:155
+#: uvnxs/publication/content/article.py:157
 msgid "Journal Subtitle"
-msgstr "Zeitschriften-Untertitel"
+msgstr "Unter-Kategorie / Unter-Rubrik"
 
-#: uvnxs/publication/content/article.py:147
+#: uvnxs/publication/content/article.py:149
 msgid "Journal Title"
-msgstr "Zeitschriftentitel"
+msgstr "Kategorie / Rubrik"
 
 #: uvnxs/publication/content/common.py:42
 msgid "Label and Title Raw"
@@ -420,25 +276,29 @@ msgstr "Label und Titel (XML)"
 msgid "Landingpage for VuR Platform"
 msgstr "Landingpage für die VuR-Plattform"
 
-#: uvnxs/publication/content/article.py:111
+#: uvnxs/publication/content/article.py:112
 msgid "Language"
 msgstr "Sprache"
 
-#: uvnxs/publication/content/article.py:500
+#: uvnxs/publication/content/article.py:530
 msgid "Language Variants"
 msgstr "Sprachvarianten"
 
-#: uvnxs/publication/content/article.py:340
+#: uvnxs/publication/content/article.py:113
+msgid "Language code of the article (as specified by ISO 639-1, e.g., 'de' or 'en'). [JATS XML: xml:lang attribute of the article element]"
+msgstr "Sprachcode der Publikation (wie in ISO 639-1 spezifiziert, z. B. 'de' oder 'en'). [JATS XML: Attribut xml:lang des Artikel-Elements]"
+
+#: uvnxs/publication/content/article.py:342
 msgid "Latest Version Year"
 msgstr "Jahr der neuesten Version"
 
-#: uvnxs/publication/content/article.py:283
-msgid "List of related articles (webcode values) separated by newlines. JATS XML: related-article. This list can be transformed into links to the actual plone articles via the API."
-msgstr "Liste verknüpfter Artikel (Webcode Werte) mit neuen Zeilen getrennt. JATS XML: related-article. Diese Liste kann über die API in Links zu den Plone Artikeln umgewandelt werden."
+#: uvnxs/publication/content/article.py:285
+msgid "List of related articles (webcode values) separated by newlines. [JATS XML: article-meta/related-article[related-article-type=companion]]. This list can be transformed into links to the actual plone articles via the API."
+msgstr ""
 
-#: uvnxs/publication/content/article.py:293
-msgid "List of translations (webcode values) separated by newlines. JATS XML: related-article. This list can be transformed into links to the actual plone articles via the API."
-msgstr "Liste der Übersetzungen (Webcode Werte) mit neuen Zeilen getrennt. JATS XML: related-article. Diese Liste kann über die API in Links zu den Plone Artikeln umgewandelt werden."
+#: uvnxs/publication/content/article.py:295
+msgid "List of translations (webcode values) separated by newlines. [JATS XML: article-meta/related-article[related-article-type=translated-article]]. This list can be transformed into links to the actual plone articles via the API."
+msgstr ""
 
 #: uvnxs/publication/profiles.zcml:29
 msgid "Migrate to 1017"
@@ -456,7 +316,11 @@ msgstr "Auf das uvnxs.publication 1019-Upgrade migrieren"
 msgid "Migrate to 1020"
 msgstr "Auf das uvnxs.publication 1020-Upgrade migrieren"
 
-#: uvnxs/publication/content/article.py:437
+#: uvnxs/publication/content/article.py:244
+msgid "One per line. [JATS XML: article-meta/title-group/subtitle]"
+msgstr "Mehrere Untertitel möglich. Bitte einen pro Zeile eingeben. [JATS XML: article-meta/title-group/subtitle]"
+
+#: uvnxs/publication/content/article.py:443
 msgid "Organisationseinheit"
 msgstr "Organisationseinheit"
 
@@ -468,49 +332,49 @@ msgstr "Originale URL"
 msgid "Package to configure a new uvnxs.publication site"
 msgstr "Paket zur Konfiguration einer neuen uvnxs.publication-Website"
 
-#: uvnxs/publication/content/article.py:322
+#: uvnxs/publication/content/article.py:324
 msgid "Publication Date (Aktualisierte Fassung)"
 msgstr "Veröffentlichungsdatum (Aktualisierte Fassung)"
 
-#: uvnxs/publication/content/article.py:316
+#: uvnxs/publication/content/article.py:318
 msgid "Publication Date (Ausgabedatum)"
 msgstr "Veröffentlichungsdatum (Ausgabedatum)"
 
-#: uvnxs/publication/content/article.py:305
+#: uvnxs/publication/content/article.py:307
 msgid "Publication Dates"
 msgstr "Veröffentlichungsdaten"
 
-#: uvnxs/publication/content/article.py:180
+#: uvnxs/publication/content/article.py:183
 msgid "Publisher Address"
-msgstr "Verlagsadresse"
+msgstr "Adresse des Herausgebers (Straße und Hausnummer)"
 
-#: uvnxs/publication/content/article.py:192
+#: uvnxs/publication/content/article.py:195
 msgid "Publisher City"
-msgstr "Verlagsort"
+msgstr "Ort des Herausgebers"
 
-#: uvnxs/publication/content/article.py:204
+#: uvnxs/publication/content/article.py:207
 msgid "Publisher Email"
-msgstr "E-Mail des Verlags"
+msgstr "E-Mail-Adresse des Herausgebers"
 
-#: uvnxs/publication/content/article.py:174
+#: uvnxs/publication/content/article.py:177
 msgid "Publisher Institution"
-msgstr "Verlagsinstitution"
+msgstr "Institution / Organisation des Herausgebers"
 
-#: uvnxs/publication/content/article.py:168
+#: uvnxs/publication/content/article.py:171
 msgid "Publisher Name"
-msgstr "Verlagsname"
+msgstr "Name des Herausgebers"
 
-#: uvnxs/publication/content/article.py:198
+#: uvnxs/publication/content/article.py:201
 msgid "Publisher Phone"
-msgstr "Telefon des Verlags"
+msgstr "Telefonnummer des Herausgebers"
 
-#: uvnxs/publication/content/article.py:186
+#: uvnxs/publication/content/article.py:189
 msgid "Publisher Postal Code"
-msgstr "Postleitzahl des Verlags"
+msgstr "Postleitzahl des Herausgebers"
 
-#: uvnxs/publication/content/article.py:210
+#: uvnxs/publication/content/article.py:213
 msgid "Publisher URI"
-msgstr "URI des Verlags"
+msgstr "Webseite des Herausgebers"
 
 #: uvnxs/publication/content/front.py:14
 msgid "Raw content"
@@ -530,11 +394,11 @@ msgstr "Literaturverzeichnis eines JATS-Dokuments. In einem Abschnitt oder einem
 msgid "Reformat"
 msgstr "Neu formatieren"
 
-#: uvnxs/publication/content/article.py:282
+#: uvnxs/publication/content/article.py:284
 msgid "Related Articles"
-msgstr "Verknüpfte Artikel"
+msgstr ""
 
-#: uvnxs/publication/content/article.py:292
+#: uvnxs/publication/content/article.py:294
 msgid "Related Articles Translations"
 msgstr ""
 
@@ -542,13 +406,13 @@ msgstr ""
 msgid "Rubriken"
 msgstr ""
 
-#: uvnxs/publication/content/article.py:449
+#: uvnxs/publication/content/article.py:455
 msgid "Sachgebiet"
 msgstr "Sachgebiet"
 
 #: uvnxs/publication/profiles/default/types/Section.xml
 msgid "Section"
-msgstr "JATS-Abschnitt"
+msgstr "Abschnitt"
 
 #: uvnxs/publication/content/common.py:57
 msgid "Section ID"
@@ -562,23 +426,23 @@ msgstr "Abschnitt eines JATS-Dokuments"
 msgid "Select the folders shown on the landing page."
 msgstr "Auswahl der auf der Landingpage angezeigten Ordner"
 
-#: uvnxs/publication/content/article.py:267
+#: uvnxs/publication/content/article.py:270
 msgid "Self URI"
-msgstr "Eigene URI"
+msgstr "URL der Publikation"
 
-#: uvnxs/publication/content/article.py:391
+#: uvnxs/publication/content/article.py:393
 msgid "Short Abstract"
 msgstr "Kurzfassung"
 
-#: uvnxs/publication/content/article.py:384
+#: uvnxs/publication/content/article.py:386
 msgid "Short Abstract Title"
 msgstr "Titel der Kurzfassung"
 
-#: uvnxs/publication/content/article.py:470
+#: uvnxs/publication/content/article.py:500
 msgid "Stores the HTML content of the article for versioning purposes."
 msgstr ""
 
-#: uvnxs/publication/content/article.py:477
+#: uvnxs/publication/content/article.py:507
 msgid "Stores the JATS XML content of the article for versioning purposes."
 msgstr ""
 
@@ -587,11 +451,11 @@ msgstr ""
 msgid "Subtitle"
 msgstr "Untertitel"
 
-#: uvnxs/publication/content/article.py:403
+#: uvnxs/publication/content/article.py:405
 msgid "Summary Abstract"
 msgstr "Zusammenfassung"
 
-#: uvnxs/publication/content/article.py:397
+#: uvnxs/publication/content/article.py:399
 msgid "Summary Abstract Title"
 msgstr "Titel der Zusammenfassung"
 
@@ -609,7 +473,7 @@ msgstr "Der XML-Inhalt für Label und Titel."
 
 #: uvnxs/publication/views/jats_html_view.py:96
 msgid "The article cannot be displayed in HTML format because the body is missing."
-msgstr "Der Artikel kann nicht angezeigt werden, da der Textkörper fehlt."
+msgstr "Die Publikation kann nicht angezeigt werden, da der Textkörper fehlt."
 
 #: uvnxs/publication/content/front.py:15
 msgid "The raw XML content of the Front section."
@@ -623,15 +487,15 @@ msgstr "Der Titel wird nur verwendet, um eine ID zu generieren. Nachdem die ID g
 msgid "The title is used to generate an ID. Once the ID is generated, the title can be changed without changing the ID. The title is not used for display purposes."
 msgstr "Der Titel wird verwendet, um die ID zu generieren. Nachdem die ID generiert wurde, kann der Titel geändert werden, ohne dass die ID verändert wird. Der Titel wird nicht angezeigt."
 
-#: uvnxs/publication/content/article.py:104
-msgid "The title of the article. The title is used to generate an ID. Once the ID is generated, the title can be changed without changing the ID."
-msgstr "Der Titel des Artikels. Der Titel wird verwendet, um eine ID zu generieren. Nachdem die ID generiert wurde, kann der Titel geändert werden, ohne dass die ID verändert wird."
+#: uvnxs/publication/content/article.py:105
+msgid "The title of the article. Besides being the main heading, it is used to generate an unique ID (once upon creation). [JATS XML: article-meta/title-group/article-title]"
+msgstr "Der Titel der Publikation. Wird als Hauptüberschrift verwendet. Außerdem wird aus dem Title eine eindeutige ID generiert (einmalig bei der Erstellung). [JATS XML: article-meta/title-group/article-title]"
 
 #: uvnxs/publication/content/common.py:68
 msgid "The type of the section, equals to sec-type, app-type or content-type in the XML"
 msgstr "Der Typ des Abschnitts, entspricht sec-type, app-type oder content-type im XML"
 
-#: uvnxs/publication/content/article.py:103
+#: uvnxs/publication/content/article.py:104
 #: uvnxs/publication/content/common.py:22
 #: uvnxs/publication/views/jats_list_view.pt:14
 msgid "Title"
@@ -641,6 +505,10 @@ msgstr "Titel"
 msgid "Type"
 msgstr "Typ"
 
+#: uvnxs/publication/content/article.py:271
+msgid "URL of the article. [JATS XML: article-meta/self-uri]"
+msgstr "URL der Publikation (DGUV-Medien). [JATS XML: article-meta/self-uri]"
+
 #: uvnxs/publication/profiles/default/controlpanel.xml
 msgid "UVNXS Publication"
 msgstr ""
@@ -648,6 +516,10 @@ msgstr ""
 #: uvnxs/publication/profiles.zcml:21
 msgid "Uninstall uvnxs.publication setup."
 msgstr "uvnxs.publication-Einrichtung deinstallieren."
+
+#: uvnxs/publication/profiles.zcml:61
+msgid "Use the Plone translation domain for content types"
+msgstr ""
 
 #: uvnxs/publication/views/configure.zcml:32
 msgid "VuR Filter View"
@@ -660,6 +532,174 @@ msgstr "VuR Startseite"
 #: uvnxs/publication/profiles/default/types/VurLandingPage.xml
 msgid "VurLandingPage"
 msgstr ""
+
+#: uvnxs/publication/content/article.py:394
+msgid "[JATS XML: article-meta/abstract[abstract-type=short]/p]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:387
+msgid "[JATS XML: article-meta/abstract[abstract-type=short]/title]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:406
+msgid "[JATS XML: article-meta/abstract[abstract-type=summary]/p]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:400
+msgid "[JATS XML: article-meta/abstract[abstract-type=summary]/title]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:277
+msgid "[JATS XML: article-meta/article-categories]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:238
+msgid "[JATS XML: article-meta/article-id (pub-id-type=publisher-id)]"
+msgstr "Eindeutige Identifikationsnummer der Publikation"
+
+#: uvnxs/publication/content/article.py:251
+msgid "[JATS XML: article-meta/contrib-group/contrib[contrib-type=Autor]/name/surname]"
+msgstr "Nachname des Autors bzw. Bezeichnung für das Autorenteam [JATS XML: article-meta/contrib-group/contrib[contrib-type=Autor]/name/surname]"
+
+#: uvnxs/publication/content/article.py:264
+msgid "[JATS XML: article-meta/contrib-group/contrib[contrib-type=Co-Autor]/aff]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:257
+msgid "[JATS XML: article-meta/contrib-group/contrib[contrib-type=Co-Autor]/name/surname]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:432
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Beschreibender Typ']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:462
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Bildnachweis']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:438
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Bisherige Bestellnummer']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:450
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Fachbereich']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:444
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Organisationseinheit']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:456
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Sachgebiet']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:474
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='dguv-hint-level']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:492
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='dguv-hint-text']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:486
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='dguv-hint-title']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:480
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='dguv-hint-type']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:468
+msgid "[JATS XML: article-meta/custom-meta-group/custom-meta/metaname='Überschriften mit Nummerierung']"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:337
+msgid "[JATS XML: article-meta/history/date[date-type=correction]]/year"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:331
+msgid "[JATS XML: article-meta/history/date[date-type=initial-publication)]/year]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:343
+msgid "[JATS XML: article-meta/history/date[date-type=latest-version]]/year"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:366
+msgid "[JATS XML: article-meta/permissions/copyright-holder]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:360
+msgid "[JATS XML: article-meta/permissions/copyright-statement]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:325
+msgid "[JATS XML: article-meta/pub-date[date-type=AktualisierteFassung]]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:319
+msgid "[JATS XML: article-meta/pub-date[date-type=Ausgabedatum]]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:531
+msgid "[JATS XML: article-meta/related-article[@related-article-type='translated-article']]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:158
+msgid "[JATS XML: journal-meta/journal-title-group/journal-subtitle]"
+msgstr "Mögliche Werte: Durchführungsanweisung, Unfallverhütungsvorschrift, Konkretisierende Regel, Branchenregel. [JATS XML: journal-meta/journal-title-group/journal-subtitle]"
+
+#: uvnxs/publication/content/article.py:150
+msgid "[JATS XML: journal-meta/journal-title-group/journal-title]"
+msgstr "Mögliche Werte: DGUV-Muster Vorschrift, DGUV Information, DGUV Regel, DGUV Grundsatz, Fachbereich AKTUELL. [JATS XML: journal-meta/journal-title-group/journal-title]"
+
+#: uvnxs/publication/content/article.py:184
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/addr-line]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:196
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/city]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:208
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/email]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:178
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/institution]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:202
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/phone]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:190
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/postal-code]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:214
+msgid "[JATS XML: journal-meta/publisher/publisher-loc/uri]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:172
+msgid "[JATS XML: journal-meta/publisher/publisher-name]"
+msgstr ""
+
+#: uvnxs/publication/content/article.py:473
+msgid "dguv-hint-level"
+msgstr "Hinweis-Level"
+
+#: uvnxs/publication/content/article.py:491
+msgid "dguv-hint-text"
+msgstr "Hinweis-Text"
+
+#: uvnxs/publication/content/article.py:485
+msgid "dguv-hint-title"
+msgstr "Hinweis-Titel"
+
+#: uvnxs/publication/content/article.py:479
+msgid "dguv-hint-type"
+msgstr "Hinweis-Typ"
 
 #. Default: "API Key für den JATS ImportExport Hub"
 #: uvnxs/publication/interfaces.py:46
@@ -714,6 +754,6 @@ msgstr "uvnxs.publication: Installieren"
 msgid "uvnxs.publication: Uninstall"
 msgstr "uvnxs.publication: Deinstallieren"
 
-#: uvnxs/publication/content/article.py:461
+#: uvnxs/publication/content/article.py:467
 msgid "Überschriften mit Nummerierung"
 msgstr "Überschriften mit Nummerierung"
