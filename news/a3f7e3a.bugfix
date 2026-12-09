@@ -1,0 +1,1 @@
+handle relation broken events when deleting articles - to be able to delete articles with self references
