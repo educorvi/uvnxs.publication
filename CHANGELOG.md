@@ -9,6 +9,14 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a59 (2026-12-09)
+
+
+### Bug fixes:
+
+- update translation strings, hidden fields and added hint fields [#7bfcbca](https://github.com/educorvi/uvnxs.publication/issues/7bfcbca)
+- correct translations [#0725d5c](https://github.com/educorvi/uvnxs.publication/issues/0725d5c)
+
 ## 1.0.0a58 (2026-12-03)
 
 
