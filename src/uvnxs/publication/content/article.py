@@ -111,7 +111,7 @@ class IArticle(model.Schema):
     xml_lang = schema.TextLine(
         title=_("Language"),
         description=_(
-            "Language code of the article (as specified by ISO 639-1, e.g., 'de' or 'en'). [JATS XML: xml:lang attribute of the article element]" # noqa: E501
+            "Language code of the article (as specified by ISO 639-1, e.g., 'de' or 'en'). [JATS XML: xml:lang attribute of the article element]"  # noqa: E501
         ),
         required=True,
         default="de",

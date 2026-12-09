@@ -9,7 +9,6 @@ from DateTime import DateTime
 from plone import api
 from plone.app.versioningbehavior.utils import get_change_note
 from plone.rest.interfaces import IAPIRequest
-from uvnxs.publication import _
 from uvnxs.publication import logger
 from zope.globalrequest import getRequest
 
@@ -28,23 +27,55 @@ def create_body_in_article(article, event):
         return
 
     body = None
-    types = ("Body",)
-    titles = (_("Body"),)
+    body_type = "Body"
+    title = "Textkörper"
+    id_field = "textkoerper"
+
     # Create Body objects if they don't exist
-    for i in range(len(types)):
-        sub_type = types[i]
-        if not any(getattr(item, "portal_type", None) == sub_type for item in article.objectValues()):
-            article_child = api.content.create(
-                container=article,
-                type=sub_type,
-                title=titles[i],
-                id=sub_type.lower(),
-            )
-            if sub_type == "Body":
-                body = article_child
+    if not any(getattr(item, "portal_type", None) == body_type for item in article.objectValues()):
+        body = api.content.create(
+            container=article,
+            type=body_type,
+            title=title,
+            id=id_field,
+        )
 
     if body is not None and request is not None:
         request.response.redirect(f"{body.absolute_url()}")
+
+
+def recreate_hidden_fields_on_delete(article, event):
+    """Recreate hidden related articles and translations fields on delete of a referenced article."""
+
+    if getattr(article, "portal_type", None) != "Article":
+        return
+
+    webcode = getattr(article, "webcode", None)
+    if not webcode:
+        return
+
+    related_items_sources = api.relation.get(target=article, relationship="relatedItems")
+    related_items_translations_sources = api.relation.get(target=article, relationship="related_items_translations")
+
+    def recreate_hidden_field(sources, fieldname):
+        for source in sources:
+            source_obj = source.from_object
+            try:
+                field_value = getattr(source_obj, fieldname)
+                if not field_value:
+                    setattr(source_obj, fieldname, [webcode])
+                    source_obj.reindexObject()
+                elif webcode not in field_value:
+                    field_value.append(webcode)
+                    setattr(source_obj, fieldname, field_value)
+                    source_obj.reindexObject()
+            except AttributeError:
+                logger.error(f"Source object {source_obj} does not have field {fieldname}")
+            except Exception as e:
+                logger.error(f"Error processing source object {source_obj} for field {fieldname}: {e}")
+
+    recreate_hidden_field(related_items_sources, "related_articles")
+    recreate_hidden_field(related_items_translations_sources, "related_articles_translations")
 
 
 def article_ancestor_change_handler(obj, event):
