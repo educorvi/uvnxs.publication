@@ -103,7 +103,7 @@ class IArticle(model.Schema):
     title = schema.TextLine(
         title=_("Title"),
         description=_(
-            "The title of the article. Besides being the main heading, it is used to generate an unique ID (once upon creation). [JATS XML: article-meta/title-group/article-title]"  # noqa: E501
+            "The title of the article. Besides being the main heading, it is used to generate a unique ID (once upon creation). [JATS XML: article-meta/title-group/article-title]"  # noqa: E501
         ),
         required=True,
     )
@@ -330,7 +330,7 @@ class IArticle(model.Schema):
 
     history_initial_publication = schema.TextLine(
         title=_("Initial Publication Year"),
-        description=_("[JATS XML: article-meta/history/date[date-type=initial-publication)]/year]"),
+        description=_("[JATS XML: article-meta/history/date[date-type=initial-publication]]/year]"),
         required=False,
     )
 
