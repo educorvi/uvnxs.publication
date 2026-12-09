@@ -9,6 +9,14 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a61 (2026-12-09)
+
+
+### Bug fixes:
+
+- handle relation broken events when deleting articles - to be able to delete articles with self references [#a3f7e3a](https://github.com/educorvi/uvnxs.publication/issues/a3f7e3a)
+- styling of images in branchenregeln and in titles [#9b1010c](https://github.com/educorvi/uvnxs.publication/issues/9b1010c)
+
 ## 1.0.0a60 (2026-12-09)
 
 
