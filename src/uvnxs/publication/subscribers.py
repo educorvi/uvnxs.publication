@@ -9,7 +9,6 @@ from DateTime import DateTime
 from plone import api
 from plone.app.versioningbehavior.utils import get_change_note
 from plone.rest.interfaces import IAPIRequest
-from uvnxs.publication import _
 from uvnxs.publication import logger
 from zope.globalrequest import getRequest
 
