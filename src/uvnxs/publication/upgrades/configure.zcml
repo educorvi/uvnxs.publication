@@ -225,4 +225,13 @@
       import_profile="uvnxs.publication:to_1021"
       />
 
+  <genericsetup:upgradeDepends
+      title="Migrate to 1022"
+      description="Configure filemanager available columns."
+      profile="uvnxs.publication:default"
+      source="1021"
+      destination="1022"
+      import_profile="uvnxs.publication:to_1022"
+      />
+
 </configure>

@@ -60,6 +60,13 @@
       directory="profiles/to_1021"
       />
 
+  <genericsetup:registerProfile
+      name="to_1022"
+      title="Configure filemanager available columns"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/to_1022"
+      />
+
   <!-- Hide Uninstall Profile-->
   <utility
       factory=".setuphandlers.HiddenProfiles"

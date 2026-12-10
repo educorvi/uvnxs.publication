@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<registry>
+  <record name="plone.patternoptions">
+    <value purge="false">
+      <element key="filemanager">{"availableColumns": ["article_id"]}</element>
+    </value>
+  </record>
+</registry>
