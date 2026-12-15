@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-09 09:27+0000\n"
+"POT-Creation-Date: 2026-12-15 15:21+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -14,6 +14,18 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: uvnxs.publication\n"
 
+#: uvnxs/publication/views/importexport_api_view.py:34
+msgid ".docx (Word)"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:33
+msgid ".ocf / .zip (Archive)"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:35
+msgid ".xml (JATS)"
+msgstr ""
+
 #: uvnxs/publication/profiles/default/types/BauaDocument.xml
 msgid "A document for the Bundesanstalt für Arbeitsschutz und Arbeitsmedizin"
 msgstr ""
@@ -24,6 +36,10 @@ msgstr ""
 
 #: uvnxs/publication/content/baua_document.py:23
 msgid "Additional Information"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:92
+msgid "After clearing the cache, a publication will take longer to load the first time, and generating its PDF for the first time will take significantly longer. Subsequent requests will be faster once the cache has been rebuilt. To clear the cache for a specific publication, enter its webcode or path. To clear the entire cache, select Clear all entries."
 msgstr ""
 
 #: uvnxs/publication/profiles/default/types/Appendix.xml
@@ -83,6 +99,10 @@ msgstr ""
 msgid "Article of a JATS Document"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.pt:64
+msgid "Article path without domain. Example: /vorschriften/krane"
+msgstr ""
+
 #: uvnxs/publication/profiles/default/types/ArticleMedia.xml
 #: uvnxs/publication/profiles/to_1017/types/ArticleMedia.xml
 msgid "ArticleMedia"
@@ -122,7 +142,6 @@ msgid "Bisherige Bestellnummer"
 msgstr ""
 
 #: uvnxs/publication/profiles/default/types/Body.xml
-#: uvnxs/publication/subscribers.py:32
 msgid "Body"
 msgstr ""
 
@@ -132,6 +151,22 @@ msgstr ""
 
 #: uvnxs/publication/content/article.py:519
 msgid "Categorization"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:128
+msgid "Choose a file to upload."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:63
+msgid "Choose a valid operation."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:107
+msgid "Clear all entries"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:91
+msgid "Clear export cache"
 msgstr ""
 
 #: uvnxs/publication/content/article.py:265
@@ -148,6 +183,10 @@ msgstr ""
 
 #: uvnxs/publication/views/configure.zcml:129
 msgid "Content View"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:84
+msgid "Convert article links"
 msgstr ""
 
 #: uvnxs/publication/content/article.py:353
@@ -170,8 +209,24 @@ msgstr ""
 msgid "DGUV Metadata"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.pt:27
+msgid "Destination folder"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:69
+msgid "Download JATS XML"
+msgstr ""
+
 #: uvnxs/publication/views/jats_html_view.py:90
 msgid "Download PDF"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:71
+msgid "Download ZIP"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:183
+msgid "Either webcode or path is required."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:167
@@ -182,6 +237,14 @@ msgstr ""
 msgid "Empty Element [JATS XML: journal-meta/journal-id]"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.py:251
+msgid "Enter a path or webcode, or select Clear all entries. Do not select more than one option."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:52
+msgid "Enter the webcode or article path (without domain) and download the desired format."
+msgstr ""
+
 #: uvnxs/publication/content/common.py:50
 msgid "Equals to content in the XML."
 msgstr ""
@@ -190,11 +253,24 @@ msgstr ""
 msgid "Error while exporting the article to HTML."
 msgstr ""
 
+#: uvnxs/publication/profiles.zcml:67
+msgid "Exclude types from search"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:51
+msgid "Export an article"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:213
+msgid "Export failed"
+msgstr ""
+
 #: uvnxs/publication/content/article.py:451
 msgid "Fachbereich"
 msgstr ""
 
 #: uvnxs/publication/content/baua_document.py:13
+#: uvnxs/publication/views/importexport_api_view.pt:38
 msgid "File"
 msgstr ""
 
@@ -228,8 +304,24 @@ msgstr ""
 msgid "ISSN"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.pt:44
+msgid "Import"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:20
+msgid "Import articles"
+msgstr ""
+
 #: uvnxs/publication/content/article.py:332
 msgid "Initial Publication Year"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:210
+msgid "Invalid export action."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:94
+msgid "Invalid form field."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:510
@@ -288,6 +380,10 @@ msgstr ""
 msgid "Latest Version Year"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.pt:78
+msgid "Link articles"
+msgstr ""
+
 #: uvnxs/publication/content/article.py:287
 msgid "List of related articles (webcode values) separated by newlines. [JATS XML: article-meta/related-article[related-article-type=companion]]. This list can be transformed into links to the actual plone articles via the API."
 msgstr ""
@@ -312,8 +408,16 @@ msgstr ""
 msgid "Migrate to 1020"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.py:215
+msgid "No data returned from export."
+msgstr ""
+
 #: uvnxs/publication/content/article.py:246
 msgid "One per line. [JATS XML: article-meta/title-group/subtitle]"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:79
+msgid "Only relevant after new import and for publications with related articles or other language versions."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:445
@@ -418,6 +522,14 @@ msgstr ""
 msgid "Section of a JATS Document"
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.pt:31
+msgid "Select a folder"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:21
+msgid "Select an archive (.zip / .ocf), Word document (.docx), or XML (.xml) file to upload and convert into a publication. This feature only supports files that follow the internal structure used by the DGUV regulations and rules. This may take several minutes depending on the size of the publication."
+msgstr ""
+
 #: uvnxs/publication/content/vur_landing_page.py:32
 msgid "Select the folders shown on the landing page."
 msgstr ""
@@ -432,6 +544,10 @@ msgstr ""
 
 #: uvnxs/publication/content/article.py:388
 msgid "Short Abstract Title"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:181
+msgid "Specify either webcode or path, not both."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:504
@@ -463,12 +579,28 @@ msgstr ""
 msgid "The ID of the section, equals to section-id in the XML."
 msgstr ""
 
+#: uvnxs/publication/views/importexport_api_view.py:75
+msgid "The JATS service could not complete the request."
+msgstr ""
+
 #: uvnxs/publication/content/common.py:43
 msgid "The XML content for the label and title."
 msgstr ""
 
 #: uvnxs/publication/views/jats_html_view.py:96
 msgid "The article cannot be displayed in HTML format because the body is missing."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:257
+msgid "The cache could not be cleared because more than one article matches the provided webcode."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:263
+msgid "The export cache was cleared."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:154
+msgid "The maximum upload size is 512 MiB."
 msgstr ""
 
 #: uvnxs/publication/content/front.py:15
@@ -489,6 +621,22 @@ msgstr ""
 
 #: uvnxs/publication/content/common.py:68
 msgid "The type of the section, equals to sec-type, app-type or content-type in the XML"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:143
+msgid "The uploaded file format is not supported."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:152
+msgid "The uploaded file is empty."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:191
+msgid "The webcode does identify more than one viewable article."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:193
+msgid "The webcode or path does not identify any viewable article."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:104
@@ -513,7 +661,7 @@ msgstr ""
 msgid "Uninstall uvnxs.publication setup."
 msgstr ""
 
-#: uvnxs/publication/profiles.zcml:61
+#: uvnxs/publication/profiles.zcml:60
 msgid "Use the Plone translation domain for content types"
 msgstr ""
 
@@ -527,6 +675,14 @@ msgstr ""
 
 #: uvnxs/publication/profiles/default/types/VurLandingPage.xml
 msgid "VurLandingPage"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:58
+msgid "Webcode"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:81
+msgid "Without these links, related publications and language variants are displayed as URLs and cannot be edited in the CMS. After linking, related publications are displayed as links using their titles, and all available language variants (for example, English) are also displayed as links."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:396
@@ -720,6 +876,16 @@ msgstr ""
 #. Default: "Updated"
 #: uvnxs/publication/views/jats_list_view.pt:16
 msgid "jats-list-view_updated"
+msgstr ""
+
+#. Default: "Imported ${count} article(s)."
+#: uvnxs/publication/views/importexport_api_view.py:170
+msgid "jats_import_count_message"
+msgstr ""
+
+#. Default: "Updated related links for ${count} article(s)."
+#: uvnxs/publication/views/importexport_api_view.py:237
+msgid "jats_link_count"
 msgstr ""
 
 #. Default: "API Key"
