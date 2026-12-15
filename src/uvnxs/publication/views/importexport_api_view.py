@@ -1,5 +1,3 @@
-import os
-
 from AccessControl import getSecurityManager
 from functools import cached_property
 from pathlib import PurePath
@@ -16,6 +14,8 @@ from zExceptions import Forbidden
 from ZPublisher.HTTPRequest import FileUpload
 
 import jats_importexport_client
+import os
+
 
 VIEW = "View"
 ADD = "Add portal content"
@@ -31,7 +31,11 @@ class InvalidForm(ValueError):
 class ImportExportApiView(BrowserView):
     UPLOAD_FORMATS: ClassVar[dict[str, tuple[str, tuple[str, ...], str]]] = {
         "zip": (_(".ocf / .zip (Archive)"), (".ocf", ".zip"), "application/zip"),
-        "docx": (_(".docx (Word)"), (".docx",), "application/vnd.openxmlformats-officedocument.wordprocessingml.document"),
+        "docx": (
+            _(".docx (Word)"),
+            (".docx",),
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        ),
         "xml": (_(".xml (JATS)"), (".xml",), "application/xml"),
     }
     upload_accept = ",".join(extension for _, extensions, _ in UPLOAD_FORMATS.values() for extension in extensions)
@@ -87,13 +91,11 @@ class ImportExportApiView(BrowserView):
     def _has(permission, obj):
         return bool(getSecurityManager().checkPermission(permission, obj))
 
-
     def _read_text_field_from_form(self, form_field):
         value = self.request.form.get(form_field, "")
         if not isinstance(value, str):
             raise InvalidForm(_("Invalid form field."))
         return value.strip()
-
 
     ####### Upload ########
 
@@ -104,18 +106,14 @@ class ImportExportApiView(BrowserView):
         """
         candidates = api.content.find(context=self.context, portal_type="Folder")
         candidates = [
-            obj.getObject() for obj in candidates
+            obj.getObject()
+            for obj in candidates
             if obj is not None
             and getattr(obj.getObject(), "isPrincipiaFolderish", False)
             and self._has(VIEW, obj.getObject())
             and self._has(ADD, obj.getObject())
         ]
-        return dict(
-            sorted(
-                (api.content.get_path(obj, relative=True) or "/", obj)
-                for obj in candidates
-            )
-        )
+        return dict(sorted((api.content.get_path(obj, relative=True) or "/", obj) for obj in candidates))
 
     def _upload(self):
         container = self._read_text_field_from_form("container")
@@ -145,9 +143,11 @@ class ImportExportApiView(BrowserView):
         # check the file size
         position = upload.file.tell()
         try:
-            data_size = upload.file.seek(0, os.SEEK_END) # Move to the end of the file to get its size (os.SEEK_END = 2)
+            data_size = upload.file.seek(
+                0, os.SEEK_END
+            )  # Move to the end of the file to get its size (os.SEEK_END = 2)
         finally:
-            upload.file.seek(position) # Restore the file pointer to its original position
+            upload.file.seek(position)  # Restore the file pointer to its original position
         if data_size == 0:
             raise InvalidForm(_("The uploaded file is empty."))
         if data_size > MAX_UPLOAD_SIZE:
@@ -162,17 +162,12 @@ class ImportExportApiView(BrowserView):
         elif upload_format == "xml":
             result = client.upload_xml(file_data, container=path, _content_type="multipart/form-data")
         else:
-            result = client.upload_docx(
-                file_data,
-                container=path,
-                _content_type="multipart/form-data"
-            )
+            result = client.upload_docx(file_data, container=path, _content_type="multipart/form-data")
         return _(
             "jats_import_count_message",
             default="Imported ${count} article(s).",
             mapping={"count": len(result.urls)},
         )
-
 
     def _export(self, action):
         webcode = self._read_text_field_from_form("article_webcode")
@@ -220,7 +215,6 @@ class ImportExportApiView(BrowserView):
         response.setHeader("X-Content-Type-Options", "nosniff")
         return data
 
-
     @cached_property
     def can_link_and_clear(self):
         return self._has(MANAGE, self.context)
@@ -240,7 +234,6 @@ class ImportExportApiView(BrowserView):
             mapping={"count": len(response.data.updated_articles)},
         )
 
-
     def _clear_cache(self):
         if not self.can_link_and_clear:
             raise Forbidden()
@@ -248,13 +241,15 @@ class ImportExportApiView(BrowserView):
         webcode = self._read_text_field_from_form("cache_webcode")
         clear_all = self._read_text_field_from_form("clear_all") == "yes"
         if sum((bool(path), bool(webcode), clear_all)) != 1:
-            raise InvalidForm(_("Enter a path or webcode, or select Clear all entries. Do not select more than one option."))
+            raise InvalidForm(
+                _("Enter a path or webcode, or select Clear all entries. Do not select more than one option.")
+            )
         client = jats_importexport_client.CacheManagementApi(get_api_client())
-        response = client.clear_export_cache_with_http_info(
-            path=path or None, webcode=webcode or None
-        )
+        response = client.clear_export_cache_with_http_info(path=path or None, webcode=webcode or None)
         if response.status_code == 409 and webcode is not None:
-            raise InvalidForm(_("The cache could not be cleared because more than one article matches the provided webcode."))
+            raise InvalidForm(
+                _("The cache could not be cleared because more than one article matches the provided webcode.")
+            )
         elif response.status_code != 200:
             raise jats_importexport_client.ApiException(
                 status=response.status_code, reason="Unexpected cache clear response."
