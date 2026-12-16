@@ -29,6 +29,12 @@ class InvalidForm(ValueError):
     """Invalid import/export form parameters."""
 
 
+def create_file_name(article):
+    name = article.article_id or article.title or ""
+    base_name = "".join(character if character.isalnum() else "_" for character in name)
+    return base_name or _("Document")
+
+
 class ImportExportApiView(BrowserView):
     UPLOAD_FORMATS: ClassVar[dict[str, tuple[str, tuple[str, ...], str]]] = {
         "zip": (_(".ocf / .zip (Archive)"), (".ocf", ".zip"), "application/zip"),
@@ -47,11 +53,7 @@ class ImportExportApiView(BrowserView):
 
     @property
     def submitted(self):
-        return {
-            name: value
-            for name, value in self.request.form.items()
-            if isinstance(value, str)
-        }
+        return {name: value for name, value in self.request.form.items() if isinstance(value, str)}
 
     def __call__(self):
         self.request.response.setHeader("Cache-Control", "private, no-store")
@@ -207,7 +209,7 @@ class ImportExportApiView(BrowserView):
         article = matches[0].getObject()
         if not self._has(VIEW, article):
             raise Forbidden()
-        path = api.content.get_path(obj=article, relative=True) # path without portal name
+        path = api.content.get_path(obj=article, relative=True)  # path without portal name
 
         client = jats_importexport_client.ExportApi(get_api_client())
         path = quote(path, safe="/")
@@ -215,11 +217,14 @@ class ImportExportApiView(BrowserView):
             if action == "export-jats":
                 response = client.export_jats_with_http_info(path=path)
                 data = response.data.jats.encode("utf-8")
-                content_type, filename = "application/xml; charset=utf-8", "article.xml"
+                content_type, filename = "application/xml; charset=utf-8", create_file_name(article) + ".xml"
             elif action == "export-zip":
                 response = client.export_zip_with_http_info(path=path)
                 data = response.data
-                content_type, filename = "application/zip", "article.zip"
+                filename = getattr(response, "headers", {}).get(
+                    "Content-Disposition", create_file_name(article) + ".zip"
+                )
+                content_type, filename = "application/zip", filename
             else:
                 raise InvalidForm(_("Invalid export action."))
         except jats_importexport_client.ApiException as e:

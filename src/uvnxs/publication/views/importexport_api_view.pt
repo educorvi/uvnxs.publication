@@ -265,20 +265,22 @@
             <div class="form-check mb-3">
               <input class="form-check-input"
                      id="jats-cache-all"
+                     aria-controls="jats-cache-all-confirm"
+                     aria-expanded="false"
                      name="clear_all"
                      type="checkbox"
                      value="yes"
-                     data-bs-toggle="collapse"
                      data-bs-target="#jats-cache-all-confirm"
-                     aria-controls="jats-cache-all-confirm"
-                     aria-expanded="false"
+                     data-bs-toggle="collapse"
               />
               <label class="form-check-label"
                      for="jats-cache-all"
                      i18n:translate=""
               >Clear all entries</label>
             </div>
-            <div class="collapse" id="jats-cache-all-confirm">
+            <div class="collapse"
+                 id="jats-cache-all-confirm"
+            >
               <button class="btn btn-danger"
                       name="operation"
                       type="submit"
