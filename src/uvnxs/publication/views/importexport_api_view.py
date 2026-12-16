@@ -19,6 +19,7 @@ import os
 
 VIEW = "View"
 ADD = "Add portal content"
+ADD_ARTICLE = "uvnxs.publication.AddArticle"
 MODIFY = "Modify portal content"
 MANAGE = "Manage portal"
 MAX_UPLOAD_SIZE = 512 * 1024 * 1024
@@ -112,6 +113,7 @@ class ImportExportApiView(BrowserView):
             and getattr(obj.getObject(), "isPrincipiaFolderish", False)
             and self._has(VIEW, obj.getObject())
             and self._has(ADD, obj.getObject())
+            and self._has(ADD_ARTICLE, obj.getObject())
         ]
         return dict(sorted((api.content.get_path(obj, relative=True) or "/", obj) for obj in candidates))
 
