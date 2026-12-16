@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-15 15:30+0000\n"
+"POT-Creation-Date: 2026-12-16 08:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -236,7 +236,7 @@ msgstr ""
 msgid "Download ZIP"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:178
+#: uvnxs/publication/views/importexport_api_view.py:181
 msgid "Either webcode or path is required."
 msgstr ""
 
@@ -248,7 +248,7 @@ msgstr ""
 msgid "Empty Element [JATS XML: journal-meta/journal-id]"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:245
+#: uvnxs/publication/views/importexport_api_view.py:249
 msgid "Enter a path or webcode, or select Clear all entries. Do not select more than one option."
 msgstr ""
 
@@ -272,12 +272,16 @@ msgstr ""
 msgid "Export an article"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:208
+#: uvnxs/publication/views/importexport_api_view.py:211
 msgid "Export failed"
 msgstr ""
 
 #: uvnxs/publication/content/article.py:451
 msgid "Fachbereich"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.py:239
+msgid "Failed to link related articles."
 msgstr ""
 
 #: uvnxs/publication/content/baua_document.py:13
@@ -327,7 +331,7 @@ msgstr ""
 msgid "Initial Publication Year"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:205
+#: uvnxs/publication/views/importexport_api_view.py:209
 msgid "Invalid export action."
 msgstr ""
 
@@ -419,7 +423,7 @@ msgstr ""
 msgid "Migrate to 1020"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:210
+#: uvnxs/publication/views/importexport_api_view.py:214
 msgid "No data returned from export."
 msgstr ""
 
@@ -561,7 +565,7 @@ msgstr ""
 msgid "Short Abstract Title"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:176
+#: uvnxs/publication/views/importexport_api_view.py:179
 msgid "Specify either webcode or path, not both."
 msgstr ""
 
@@ -606,7 +610,7 @@ msgstr ""
 msgid "The article cannot be displayed in HTML format because the body is missing."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:251
+#: uvnxs/publication/views/importexport_api_view.py:257
 msgid "The cache could not be cleared because more than one article matches the provided webcode."
 msgstr ""
 
@@ -614,11 +618,11 @@ msgstr ""
 msgid "The cache stores the automatically generated HTML and PDF of a publication to speed up subsequent requests."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:258
+#: uvnxs/publication/views/importexport_api_view.py:261
 msgid "The export cache was cleared."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:154
+#: uvnxs/publication/views/importexport_api_view.py:157
 msgid "The maximum upload size is 512 MiB."
 msgstr ""
 
@@ -642,19 +646,19 @@ msgstr ""
 msgid "The type of the section, equals to sec-type, app-type or content-type in the XML"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:141
+#: uvnxs/publication/views/importexport_api_view.py:144
 msgid "The uploaded file format is not supported."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:152
+#: uvnxs/publication/views/importexport_api_view.py:155
 msgid "The uploaded file is empty."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:186
+#: uvnxs/publication/views/importexport_api_view.py:189
 msgid "The webcode does identify more than one viewable article."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:188
+#: uvnxs/publication/views/importexport_api_view.py:191
 msgid "The webcode or path does not identify any viewable article."
 msgstr ""
 
@@ -902,12 +906,12 @@ msgid "jats-list-view_updated"
 msgstr ""
 
 #. Default: "Imported ${count} article(s)."
-#: uvnxs/publication/views/importexport_api_view.py:166
+#: uvnxs/publication/views/importexport_api_view.py:169
 msgid "jats_import_count_message"
 msgstr ""
 
 #. Default: "Updated related links for ${count} article(s)."
-#: uvnxs/publication/views/importexport_api_view.py:231
+#: uvnxs/publication/views/importexport_api_view.py:233
 msgid "jats_link_count"
 msgstr ""
 

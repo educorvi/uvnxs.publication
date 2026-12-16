@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-15 15:30+0000\n"
+"POT-Creation-Date: 2026-12-16 08:42+0000\n"
 "PO-Revision-Date: 2026-05-15 16:14+0200\n"
 "Last-Translator: Julian Pollinger <EMAIL@ADDRESS>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -237,7 +237,7 @@ msgstr "Ansichts-PDF"
 msgid "Download ZIP"
 msgstr "als ZIP herunterladen"
 
-#: uvnxs/publication/views/importexport_api_view.py:178
+#: uvnxs/publication/views/importexport_api_view.py:181
 msgid "Either webcode or path is required."
 msgstr "Es wird entweder ein Webcode oder ein Pfad benötigt."
 
@@ -249,7 +249,7 @@ msgstr ""
 msgid "Empty Element [JATS XML: journal-meta/journal-id]"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:245
+#: uvnxs/publication/views/importexport_api_view.py:249
 msgid "Enter a path or webcode, or select Clear all entries. Do not select more than one option."
 msgstr "Geben Sie einen Pfad oder Webcode ein, oder wählen Sie Alle Einträge löschen. Nutzen Sie nicht mehr als eine Option."
 
@@ -273,13 +273,17 @@ msgstr "Von der Suche auszuschließende Typen"
 msgid "Export an article"
 msgstr "Eine Publikation exportieren"
 
-#: uvnxs/publication/views/importexport_api_view.py:208
+#: uvnxs/publication/views/importexport_api_view.py:211
 msgid "Export failed"
 msgstr "Der Export ist fehlgeschlagen."
 
 #: uvnxs/publication/content/article.py:451
 msgid "Fachbereich"
 msgstr "Fachbereich"
+
+#: uvnxs/publication/views/importexport_api_view.py:239
+msgid "Failed to link related articles."
+msgstr "Die Verknüpfung der Publikationen ist fehlgeschlagen."
 
 #: uvnxs/publication/content/baua_document.py:13
 #: uvnxs/publication/views/importexport_api_view.pt:75
@@ -328,7 +332,7 @@ msgstr "Eine Publikation importieren"
 msgid "Initial Publication Year"
 msgstr "Jahr der Erstveröffentlichung"
 
-#: uvnxs/publication/views/importexport_api_view.py:205
+#: uvnxs/publication/views/importexport_api_view.py:209
 msgid "Invalid export action."
 msgstr "Ungültige Exportaktion."
 
@@ -420,7 +424,7 @@ msgstr "Auf das uvnxs.publication 1019-Upgrade migrieren"
 msgid "Migrate to 1020"
 msgstr "Auf das uvnxs.publication 1020-Upgrade migrieren"
 
-#: uvnxs/publication/views/importexport_api_view.py:210
+#: uvnxs/publication/views/importexport_api_view.py:214
 msgid "No data returned from export."
 msgstr "Der Export hat keine Daten zurückgegeben."
 
@@ -562,7 +566,7 @@ msgstr "Kurzfassung"
 msgid "Short Abstract Title"
 msgstr "Titel der Kurzfassung"
 
-#: uvnxs/publication/views/importexport_api_view.py:176
+#: uvnxs/publication/views/importexport_api_view.py:179
 msgid "Specify either webcode or path, not both."
 msgstr "Bitte geben Sie entweder einen Webcode oder einen Pfad an, nicht beides."
 
@@ -607,7 +611,7 @@ msgstr "Der XML-Inhalt für Label und Titel."
 msgid "The article cannot be displayed in HTML format because the body is missing."
 msgstr "Die Publikation kann nicht angezeigt werden, da der Textkörper fehlt."
 
-#: uvnxs/publication/views/importexport_api_view.py:251
+#: uvnxs/publication/views/importexport_api_view.py:257
 msgid "The cache could not be cleared because more than one article matches the provided webcode."
 msgstr "Der Zwischenspeicher konnte nicht geleert werden, da mehr als eine Publikation mit dem angegebenen Webcode übereinstimmt."
 
@@ -615,11 +619,11 @@ msgstr "Der Zwischenspeicher konnte nicht geleert werden, da mehr als eine Publi
 msgid "The cache stores the automatically generated HTML and PDF of a publication to speed up subsequent requests."
 msgstr "Der Cache speichert das automatisch generierte HTML und PDF einer Publikation zwischen, um nachfolgende Zugriffe zu beschleunigen."
 
-#: uvnxs/publication/views/importexport_api_view.py:258
+#: uvnxs/publication/views/importexport_api_view.py:261
 msgid "The export cache was cleared."
 msgstr "Der Zwischenspeicher wurde geleert."
 
-#: uvnxs/publication/views/importexport_api_view.py:154
+#: uvnxs/publication/views/importexport_api_view.py:157
 msgid "The maximum upload size is 512 MiB."
 msgstr "Es können maximal 512 MiB hochgeladen werden."
 
@@ -643,19 +647,19 @@ msgstr "Der Titel der Publikation. Wird als Hauptüberschrift verwendet. Außerd
 msgid "The type of the section, equals to sec-type, app-type or content-type in the XML"
 msgstr "Der Typ des Abschnitts, entspricht sec-type, app-type oder content-type im XML"
 
-#: uvnxs/publication/views/importexport_api_view.py:141
+#: uvnxs/publication/views/importexport_api_view.py:144
 msgid "The uploaded file format is not supported."
 msgstr "Das hochgeladene Dateiformat wird nicht unterstützt."
 
-#: uvnxs/publication/views/importexport_api_view.py:152
+#: uvnxs/publication/views/importexport_api_view.py:155
 msgid "The uploaded file is empty."
 msgstr "Die hochgeladene Datei ist leer."
 
-#: uvnxs/publication/views/importexport_api_view.py:186
+#: uvnxs/publication/views/importexport_api_view.py:189
 msgid "The webcode does identify more than one viewable article."
 msgstr "Der Webcode identifiziert mehr als eine Publikation."
 
-#: uvnxs/publication/views/importexport_api_view.py:188
+#: uvnxs/publication/views/importexport_api_view.py:191
 msgid "The webcode or path does not identify any viewable article."
 msgstr "Der Webcode oder Pfad identifiziert keine Publikation."
 
@@ -903,12 +907,12 @@ msgid "jats-list-view_updated"
 msgstr "aktualisierte Fassung"
 
 #. Default: "Imported ${count} article(s)."
-#: uvnxs/publication/views/importexport_api_view.py:166
+#: uvnxs/publication/views/importexport_api_view.py:169
 msgid "jats_import_count_message"
 msgstr "${count} Artikel wurde(n) importiert."
 
 #. Default: "Updated related links for ${count} article(s)."
-#: uvnxs/publication/views/importexport_api_view.py:231
+#: uvnxs/publication/views/importexport_api_view.py:233
 msgid "jats_link_count"
 msgstr "Die Links zu verwandten Arbeiten wurden von ${count} Artikel(n) aktualisiert."
 
