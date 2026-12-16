@@ -186,7 +186,12 @@ class ImportExportApiView(BrowserView):
         if webcode:
             matches = api.content.find(context=self.context, portal_type="Article", webcode=webcode)
         else:
-            matches = api.content.find(portal_type="Article", path=path, depth=0)
+            # Add portal name to the path if it's missing
+            portal_name = api.portal.get().getId()
+            path = path.rstrip("/")
+            if not path.startswith(portal_name):
+                path = f"{portal_name}/{path}"
+            matches = api.content.find(portal_type="Article", path=path)
         if len(matches) > 1:
             raise InvalidForm(_("The webcode does identify more than one viewable article."))
         if len(matches) == 0:
@@ -194,7 +199,7 @@ class ImportExportApiView(BrowserView):
         article = matches[0].getObject()
         if not self._has(VIEW, article):
             raise Forbidden()
-        path = api.content.get_path(obj=article, relative=True)
+        path = api.content.get_path(obj=article, relative=True) # path without portal name
 
         client = jats_importexport_client.ExportApi(get_api_client())
         path = quote(path, safe="/")
@@ -244,6 +249,8 @@ class ImportExportApiView(BrowserView):
         if not self.can_link_and_clear:
             raise Forbidden()
         path = self._read_text_field_from_form("cache_path")
+        if path.rstrip("/").startswith(api.portal.get().getId()):
+            path = path[len(api.portal.get().getId()) + 1 :]
         webcode = self._read_text_field_from_form("cache_webcode")
         clear_all = self._read_text_field_from_form("clear_all") == "yes"
         if sum((bool(path), bool(webcode), clear_all)) != 1:
