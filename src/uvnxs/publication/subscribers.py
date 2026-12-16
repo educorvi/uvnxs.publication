@@ -15,6 +15,7 @@ from z3c.relationfield.interfaces import IRelationBrokenEvent
 from zope.globalrequest import getRequest
 
 import jats_importexport_client
+import transaction
 
 
 def create_body_in_article(article, event):
@@ -80,6 +81,16 @@ def recreate_hidden_fields_on_delete(article, event):
     recreate_hidden_field(related_items_translations_sources, "related_articles_translations")
 
 
+def _clear_export_cache_after_commit(status, path):
+    if not status:
+        return
+    try:
+        api_instance = jats_importexport_client.CacheManagementApi(get_api_client())
+        api_instance.clear_export_cache(path=path)
+    except Exception as e:
+        logger.error(f"Error clearing export cache for {path}: {e}")
+
+
 def article_ancestor_change_handler(obj, event):
     """
     Event handler to clear the export cache and update the modified date for the 'Article' ancestor of a modified object
@@ -106,11 +117,10 @@ def article_ancestor_change_handler(obj, event):
                     else:
                         logger.warning(f"Relation broken for {current_obj}: {exc}")
                         return
-                try:
-                    api_instance = jats_importexport_client.CacheManagementApi(get_api_client())
-                    api_instance.clear_export_cache(path=path)
-                except Exception as e:
-                    logger.error(f"Error clearing export cache for {path}: {e}")
+                transaction.get().addAfterCommitHook(
+                    _clear_export_cache_after_commit,
+                    args=(path,),
+                )
             # update the modified date for the Article ancestor
             current_obj.setModificationDate(DateTime())
             current_obj.reindexObject(idxs=["modified"])
