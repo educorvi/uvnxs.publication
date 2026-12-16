@@ -185,8 +185,12 @@
         <section class="mb-4"
                  tal:condition="can_link_and_clear"
         >
-          <h1 i18n:translate="">Clear export cache</h1>
-          <p i18n:translate="">After clearing the cache, a publication will take longer to load the first time, and generating its PDF for the first time will take significantly longer. Subsequent requests will be faster once the cache has been rebuilt. To clear the cache for a specific publication, enter its webcode or path. To clear the entire cache, select Clear all entries.</p>
+          <h1 i18n:translate="">Clear cache</h1>
+          <p i18n:translate="">The cache stores the automatically generated HTML and PDF of a publication to speed up subsequent requests.</p>
+          <p i18n:translate="">After code changes that affect HTML or PDF generation, it may be necessary to clear the cache so that the publication is regenerated.</p>
+          <p i18n:translate="">Note on clearing the cache:</p>
+          <p i18n:translate="">After the cache is cleared, the first request for a publication, including the initial PDF generation, will take significantly longer because the cached files must be recreated. Subsequent requests will benefit from the shorter loading times again.</p>
+          <p i18n:translate="">To clear the cache for a specific publication, enter its webcode or path. To clear the entire cache, select "Clear all entries."</p>
           <form method="post"
                 tal:attributes="
                   action view/url;
