@@ -125,18 +125,21 @@ class ImportExportApiView(BrowserView):
         if not isinstance(upload, FileUpload) or not upload.filename:
             raise InvalidForm(_("Choose a file to upload."))
 
-        # check the file format
+        # check the file format, first extension, then MIME type
         file_extension = PurePath(upload.filename).suffix.lower()
         file_type = upload.headers.get("content-type")
         upload_format = None
         for key, value in self.UPLOAD_FORMATS.items():
-            _name, extensions, mimetype = value
+            _name, extensions, _mimetype = value
             if file_extension in extensions:
                 upload_format = key
                 break
-            if file_type == mimetype:
-                upload_format = key
-                break
+        if upload_format is None:
+            for key, value in self.UPLOAD_FORMATS.items():
+                _name, _extensions, mimetype = value
+                if file_type == mimetype:
+                    upload_format = key
+                    break
         if upload_format is None:
             raise InvalidForm(_("The uploaded file format is not supported."))
 
@@ -189,23 +192,24 @@ class ImportExportApiView(BrowserView):
         article = matches[0].getObject()
         if not self._has(VIEW, article):
             raise Forbidden()
-        path = api.content.get_path(obj=article)
+        path = api.content.get_path(obj=article, relative=True)
 
         client = jats_importexport_client.ExportApi(get_api_client())
         path = quote(path, safe="/")
-        if action == "export-jats":
-            response = client.export_jats_with_http_info(path=path)
-            data = response.data.jats.encode("utf-8")
-            content_type, filename = "application/xml; charset=utf-8", "article.xml"
-        elif action == "export-zip":
-            response = client.export_zip_with_http_info(path=path)
-            data = response.data
-            content_type, filename = "application/zip", "article.zip"
-        else:
-            raise InvalidForm(_("Invalid export action."))
+        try:
+            if action == "export-jats":
+                response = client.export_jats_with_http_info(path=path)
+                data = response.data.jats.encode("utf-8")
+                content_type, filename = "application/xml; charset=utf-8", "article.xml"
+            elif action == "export-zip":
+                response = client.export_zip_with_http_info(path=path)
+                data = response.data
+                content_type, filename = "application/zip", "article.zip"
+            else:
+                raise InvalidForm(_("Invalid export action."))
+        except jats_importexport_client.ApiException as e:
+            raise InvalidForm(_("Export failed")) from e
 
-        if response.status_code != 200:
-            raise InvalidForm(_("Export failed"))
         if not data:
             raise InvalidForm(_("No data returned from export."))
 
@@ -223,16 +227,16 @@ class ImportExportApiView(BrowserView):
         if not self.can_link_and_clear:
             raise Forbidden()
         client = jats_importexport_client.ModifyApi(get_api_client())
-        response = client.link_related_articles_with_http_info()
-        if response.status_code != 200:
-            raise jats_importexport_client.ApiException(
-                status=response.status_code, reason="Failed to link related articles."
+        try:
+            response = client.link_related_articles_with_http_info()
+
+            return _(
+                "jats_link_count",
+                default="Updated related links for ${count} article(s).",
+                mapping={"count": len(response.data.updated_articles)},
             )
-        return _(
-            "jats_link_count",
-            default="Updated related links for ${count} article(s).",
-            mapping={"count": len(response.data.updated_articles)},
-        )
+        except jats_importexport_client.ApiException as e:
+            raise InvalidForm(_("Failed to link related articles.")) from e
 
     def _clear_cache(self):
         if not self.can_link_and_clear:
@@ -245,14 +249,13 @@ class ImportExportApiView(BrowserView):
                 _("Enter a path or webcode, or select Clear all entries. Do not select more than one option.")
             )
         client = jats_importexport_client.CacheManagementApi(get_api_client())
-        response = client.clear_export_cache_with_http_info(path=path or None, webcode=webcode or None)
-        if response.status_code == 409 and webcode is not None:
-            raise InvalidForm(
-                _("The cache could not be cleared because more than one article matches the provided webcode.")
-            )
-        elif response.status_code != 200:
-            raise jats_importexport_client.ApiException(
-                status=response.status_code, reason="Unexpected cache clear response."
-            )
+        try:
+            client.clear_export_cache_with_http_info(path=path or None, webcode=webcode or None)
+        except jats_importexport_client.ApiException as e:
+            if e.status == 409 and webcode is not None:
+                raise InvalidForm(
+                    _("The cache could not be cleared because more than one article matches the provided webcode.")
+                ) from e
+            raise
 
         return _("The export cache was cleared.")

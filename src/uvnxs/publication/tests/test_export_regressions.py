@@ -35,7 +35,7 @@ class TimeoutClientTests(unittest.TestCase):
                     request.assert_called_once()
                     self.assertEqual(
                         request.call_args.kwargs["_request_timeout"],
-                        timeout or (3.0, 15.0),
+                        timeout or (3.0, 5*60.0),
                     )
 
 
