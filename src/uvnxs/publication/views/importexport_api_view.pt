@@ -17,6 +17,7 @@
       <tal:options tal:define="
                      containers view/containers;
                      can_link_and_clear view/can_link_and_clear;
+                     submitted view/submitted;
                      token context/@@authenticator/token;
                    ">
 
@@ -63,6 +64,7 @@
                         tal:content="path"
                         tal:attributes="
                           value path;
+                          selected python:'selected' if submitted.get('container') == path else None;
                         "
                 ></option>
               </select>
@@ -123,6 +125,9 @@
                        id="jats-article-webcode"
                        name="article_webcode"
                        type="text"
+                       tal:attributes="
+                         value submitted/article_webcode | nothing;
+                       "
                 />
               </div>
               <div class="col-sm-6">
@@ -135,6 +140,9 @@
                        id="jats-article-path"
                        name="article_path"
                        type="text"
+                       tal:attributes="
+                         value submitted/article_path | nothing;
+                       "
                 />
               </div>
             </div>
@@ -214,6 +222,9 @@
                        id="jats-cache-webcode"
                        name="cache_webcode"
                        type="text"
+                       tal:attributes="
+                         value submitted/cache_webcode | nothing;
+                       "
                 />
               </div>
               <div class="col-sm-6">
@@ -225,6 +236,9 @@
                        id="jats-cache-path"
                        name="cache_path"
                        type="text"
+                       tal:attributes="
+                         value submitted/cache_path | nothing;
+                       "
                 />
               </div>
             </div>

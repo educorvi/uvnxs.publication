@@ -45,6 +45,14 @@ class ImportExportApiView(BrowserView):
     def upload_format_options(self):
         return [{"value": value, "label": label} for value, (label, _, _) in self.UPLOAD_FORMATS.items()]
 
+    @property
+    def submitted(self):
+        return {
+            name: value
+            for name, value in self.request.form.items()
+            if isinstance(value, str)
+        }
+
     def __call__(self):
         self.request.response.setHeader("Cache-Control", "private, no-store")
         if api.user.is_anonymous():
