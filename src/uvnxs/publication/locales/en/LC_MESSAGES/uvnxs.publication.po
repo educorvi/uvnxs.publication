@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-16 08:42+0000\n"
+"POT-Creation-Date: 2026-12-16 09:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -165,7 +165,7 @@ msgstr ""
 msgid "Choose a valid operation."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.pt:236
+#: uvnxs/publication/views/importexport_api_view.pt:262
 msgid "Clear all entries"
 msgstr ""
 
@@ -173,7 +173,15 @@ msgstr ""
 msgid "Clear cache"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.pt:241
+#: uvnxs/publication/views/importexport_api_view.pt:193
+msgid "Clear cache for an article"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:238
+msgid "Clear entire cache"
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:231
 msgid "Clear export cache"
 msgstr ""
 
@@ -665,8 +673,12 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.pt:193
-msgid "To clear the cache for a specific publication, enter its webcode or path. To clear the entire cache, select \"Clear all entries.\""
+#: uvnxs/publication/views/importexport_api_view.pt:194
+msgid "To clear the cache for a specific publication, enter its webcode or path."
+msgstr ""
+
+#: uvnxs/publication/views/importexport_api_view.pt:239
+msgid "To clear the entire cache, select \"Clear all entries.\""
 msgstr ""
 
 #: uvnxs/publication/content/common.py:67

@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-16 08:42+0000\n"
+"POT-Creation-Date: 2026-12-16 09:07+0000\n"
 "PO-Revision-Date: 2026-05-15 16:14+0200\n"
 "Last-Translator: Julian Pollinger <EMAIL@ADDRESS>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -169,7 +169,7 @@ msgstr "Wählen Sie eine Datei zum Hochladen aus."
 msgid "Choose a valid operation."
 msgstr "Wählen Sie eine gültige Operation aus."
 
-#: uvnxs/publication/views/importexport_api_view.pt:236
+#: uvnxs/publication/views/importexport_api_view.pt:262
 msgid "Clear all entries"
 msgstr "Alle Einträge löschen"
 
@@ -177,9 +177,17 @@ msgstr "Alle Einträge löschen"
 msgid "Clear cache"
 msgstr "Cache löschen"
 
-#: uvnxs/publication/views/importexport_api_view.pt:241
+#: uvnxs/publication/views/importexport_api_view.pt:193
+msgid "Clear cache for an article"
+msgstr "Cache für einen Artikel löschen"
+
+#: uvnxs/publication/views/importexport_api_view.pt:238
+msgid "Clear entire cache"
+msgstr "Gesamten Cache löschen"
+
+#: uvnxs/publication/views/importexport_api_view.pt:231
 msgid "Clear export cache"
-msgstr "Zwischenspeicher löschen"
+msgstr "Cache löschen"
 
 #: uvnxs/publication/content/article.py:265
 msgid "Co-Author Affiliation"
@@ -669,9 +677,13 @@ msgstr "Der Webcode oder Pfad identifiziert keine Publikation."
 msgid "Title"
 msgstr "Titel"
 
-#: uvnxs/publication/views/importexport_api_view.pt:193
-msgid "To clear the cache for a specific publication, enter its webcode or path. To clear the entire cache, select \"Clear all entries.\""
-msgstr "Um den Cache einer bestimmten Publikation zu löschen, geben Sie deren Webcode oder Pfad an. Um den gesamten Cache zu leeren, wählen Sie „Alle Einträge löschen“."
+#: uvnxs/publication/views/importexport_api_view.pt:194
+msgid "To clear the cache for a specific publication, enter its webcode or path."
+msgstr "Um den Cache einer bestimmten Publikation zu löschen, geben Sie deren Webcode oder Pfad an."
+
+#: uvnxs/publication/views/importexport_api_view.pt:239
+msgid "To clear the entire cache, select \"Clear all entries.\""
+msgstr "Um den gesamten Cache zu leeren, wählen Sie „Alle Einträge löschen“."
 
 #: uvnxs/publication/content/common.py:67
 msgid "Type"

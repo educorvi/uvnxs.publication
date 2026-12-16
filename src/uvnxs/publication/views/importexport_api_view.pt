@@ -190,8 +190,10 @@
           <p i18n:translate="">After code changes that affect HTML or PDF generation, it may be necessary to clear the cache so that the publication is regenerated.</p>
           <p i18n:translate="">Note on clearing the cache:</p>
           <p i18n:translate="">After the cache is cleared, the first request for a publication, including the initial PDF generation, will take significantly longer because the cached files must be recreated. Subsequent requests will benefit from the shorter loading times again.</p>
-          <p i18n:translate="">To clear the cache for a specific publication, enter its webcode or path. To clear the entire cache, select "Clear all entries."</p>
-          <form method="post"
+          <h2 i18n:translate="">Clear cache for an article</h2>
+          <p i18n:translate="">To clear the cache for a specific publication, enter its webcode or path.</p>
+          <form class="mb-3"
+                method="post"
                 tal:attributes="
                   action view/url;
                 "
@@ -226,24 +228,50 @@
                 />
               </div>
             </div>
+            <button class="btn btn-primary"
+                    name="operation"
+                    type="submit"
+                    value="clear-cache"
+                    i18n:translate=""
+            >Clear export cache</button>
+          </form>
+          <h2 i18n:translate="">Clear entire cache</h2>
+          <p i18n:translate="">To clear the entire cache, select "Clear all entries."</p>
+          <form method="post"
+                tal:attributes="
+                  action view/url;
+                "
+          >
+            <input name="_authenticator"
+                   type="hidden"
+                   tal:attributes="
+                     value token;
+                   "
+            />
             <div class="form-check mb-3">
               <input class="form-check-input"
                      id="jats-cache-all"
                      name="clear_all"
                      type="checkbox"
                      value="yes"
+                     data-bs-toggle="collapse"
+                     data-bs-target="#jats-cache-all-confirm"
+                     aria-controls="jats-cache-all-confirm"
+                     aria-expanded="false"
               />
               <label class="form-check-label"
                      for="jats-cache-all"
                      i18n:translate=""
               >Clear all entries</label>
             </div>
-            <button class="btn btn-danger"
-                    name="operation"
-                    type="submit"
-                    value="clear-cache"
-                    i18n:translate=""
-            >Clear export cache</button>
+            <div class="collapse" id="jats-cache-all-confirm">
+              <button class="btn btn-danger"
+                      name="operation"
+                      type="submit"
+                      value="clear-cache"
+                      i18n:translate=""
+              >Clear export cache</button>
+            </div>
           </form>
         </section>
       </tal:options>
