@@ -1,0 +1,310 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      metal:use-macro="context/main_template/macros/master"
+      i18n:domain="uvnxs.publication"
+>
+  <body>
+    <metal:block fill-slot="main">
+
+      <div class="alert alert-danger"
+           role="alert"
+           tal:condition="view/error"
+           tal:content="view/error"
+      ></div>
+
+      <tal:options tal:define="
+                     containers view/containers;
+                     can_link_and_clear view/can_link_and_clear;
+                     submitted view/submitted;
+                     token context/@@authenticator/token;
+                   ">
+
+        <!-- IMPORT ARTICLES SECTION -->
+        <section class="mb-10"
+                 tal:condition="containers"
+        >
+          <h1 i18n:translate="">Import articles</h1>
+          <div class="mb-3"
+               i18n:translate=""
+          >Select an archive (.zip / .ocf), Word document (.docx), or XML (.xml) file to upload and convert into a publication. This feature only supports files that follow the internal structure used by the DGUV regulations and rules. This may take several minutes depending on the size of the publication.</div>
+          <form enctype="multipart/form-data"
+                method="post"
+                tal:attributes="
+                  action view/url;
+                "
+          >
+            <input name="_authenticator"
+                   type="hidden"
+                   tal:attributes="
+                     value token;
+                   "
+            />
+
+            <div class="mb-3">
+              <label class="form-label"
+                     for="jats-container"
+              >
+                <span i18n:translate="">Destination folder</span>
+                <span class="text-danger"
+                      aria-hidden="true"
+                >*</span>
+              </label>
+              <select class="form-select"
+                      id="jats-container"
+                      aria-required="true"
+                      name="container"
+                      required
+              >
+                <option value=""
+                        i18n:translate=""
+                >Select a folder</option>
+                <option tal:repeat="path containers"
+                        tal:content="path"
+                        tal:attributes="
+                          value path;
+                          selected python:'selected' if submitted.get('container') == path else None;
+                        "
+                ></option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"
+                     for="jats-upload"
+              >
+                <span i18n:translate="">File</span>
+                <span class="text-danger"
+                      aria-hidden="true"
+                >*</span>
+              </label>
+              <input class="form-control"
+                     id="jats-upload"
+                     aria-required="true"
+                     name="upload"
+                     required
+                     type="file"
+                     tal:attributes="
+                       accept view/upload_accept;
+                     "
+              />
+            </div>
+            <button class="btn btn-primary"
+                    name="operation"
+                    type="submit"
+                    value="upload"
+                    i18n:translate=""
+            >Import</button>
+          </form>
+        </section>
+
+        <!-- EXPORT ARTICLE SECTION -->
+        <section class="mb-10">
+          <h1 i18n:translate="">Export an article</h1>
+          <p i18n:translate="">Enter the webcode or article path (without domain) and download the desired format.</p>
+          <form method="post"
+                tal:attributes="
+                  action view/url;
+                "
+          >
+            <input name="_authenticator"
+                   type="hidden"
+                   tal:attributes="
+                     value token;
+                   "
+            />
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label"
+                       for="jats-article-webcode"
+                >
+                  <span i18n:translate="">Webcode</span>
+                </label>
+                <input class="form-control"
+                       id="jats-article-webcode"
+                       name="article_webcode"
+                       type="text"
+                       tal:attributes="
+                         value submitted/article_webcode | nothing;
+                       "
+                />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label"
+                       for="jats-article-path"
+                >
+                  <span i18n:translate="">Article path without domain. Example: /vorschriften/krane</span>
+                </label>
+                <input class="form-control"
+                       id="jats-article-path"
+                       name="article_path"
+                       type="text"
+                       tal:attributes="
+                         value submitted/article_path | nothing;
+                       "
+                />
+              </div>
+            </div>
+            <button class="btn btn-primary"
+                    name="operation"
+                    type="submit"
+                    value="export-jats"
+                    i18n:translate=""
+            >Download JATS XML</button>
+            <button class="btn btn-primary"
+                    name="operation"
+                    type="submit"
+                    value="export-zip"
+                    i18n:translate=""
+            >Download ZIP</button>
+          </form>
+        </section>
+
+        <!-- LINK RELATED ARTICLES SECTION -->
+        <section class="mb-10"
+                 tal:condition="can_link_and_clear"
+        >
+          <h1 i18n:translate="">Link articles</h1>
+          <p i18n:translate="">Only relevant after new import and for publications with related articles or other language versions.</p>
+          <!-- <p i18n:translate="">If a publication’s XML contains references to related articles or other language versions, those references are stored only temporarily after import. They must be converted into internal links so they appear correctly on the site.</p> -->
+          <p i18n:translate="">Without these links, related publications and language variants are displayed as URLs and cannot be edited in the CMS. After linking, related publications are displayed as links using their titles, and all available language variants (for example, English) are also displayed as links.</p>
+          <form method="post"
+                tal:attributes="
+                  action view/url;
+                "
+          >
+            <input name="_authenticator"
+                   type="hidden"
+                   tal:attributes="
+                     value token;
+                   "
+            />
+            <button class="btn btn-primary"
+                    name="operation"
+                    type="submit"
+                    value="link-related"
+                    i18n:translate=""
+            >Convert article links</button>
+          </form>
+        </section>
+
+        <!-- CLEAR EXPORT CACHE SECTION -->
+        <section class="mb-4"
+                 tal:condition="can_link_and_clear"
+        >
+          <h1 i18n:translate="">Clear cache</h1>
+          <p i18n:translate="">The cache stores the automatically generated HTML and PDF of a publication to speed up subsequent requests.</p>
+          <p i18n:translate="">After code changes that affect HTML or PDF generation, it may be necessary to clear the cache so that the publication is regenerated.</p>
+          <p i18n:translate="">Note on clearing the cache:</p>
+          <p i18n:translate="">After the cache is cleared, the first request for a publication, including the initial PDF generation, will take significantly longer because the cached files must be recreated. Subsequent requests will benefit from the shorter loading times again.</p>
+          <h2 i18n:translate="">Clear cache for an article</h2>
+          <p i18n:translate="">To clear the cache for a specific publication, enter its webcode or path.</p>
+          <form class="mb-3"
+                method="post"
+                tal:attributes="
+                  action view/url;
+                "
+          >
+            <input name="_authenticator"
+                   type="hidden"
+                   tal:attributes="
+                     value token;
+                   "
+            />
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label"
+                       for="jats-cache-webcode"
+                       i18n:translate=""
+                >Webcode</label>
+                <input class="form-control"
+                       id="jats-cache-webcode"
+                       name="cache_webcode"
+                       type="text"
+                       tal:attributes="
+                         value submitted/cache_webcode | nothing;
+                       "
+                />
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label"
+                       for="jats-cache-path"
+                       i18n:translate=""
+                >Article path without domain. Example: /vorschriften/krane</label>
+                <input class="form-control"
+                       id="jats-cache-path"
+                       name="cache_path"
+                       type="text"
+                       tal:attributes="
+                         value submitted/cache_path | nothing;
+                       "
+                />
+              </div>
+            </div>
+            <button class="btn btn-primary"
+                    name="operation"
+                    type="submit"
+                    value="clear-cache"
+                    i18n:translate=""
+            >Clear export cache</button>
+          </form>
+          <h2 i18n:translate="">Clear entire cache</h2>
+          <p i18n:translate="">To clear the entire cache, select "Clear all entries."</p>
+          <form method="post"
+                tal:attributes="
+                  action view/url;
+                "
+          >
+            <input name="_authenticator"
+                   type="hidden"
+                   tal:attributes="
+                     value token;
+                   "
+            />
+            <div class="form-check mb-3">
+              <input class="form-check-input"
+                     id="jats-cache-all"
+                     aria-controls="jats-cache-all-confirm"
+                     aria-expanded="false"
+                     name="clear_all"
+                     type="checkbox"
+                     value="yes"
+                     data-bs-target="#jats-cache-all-confirm"
+                     data-bs-toggle="collapse"
+              />
+              <label class="form-check-label"
+                     for="jats-cache-all"
+                     i18n:translate=""
+              >Clear all entries</label>
+            </div>
+            <div class="collapse"
+                 id="jats-cache-all-confirm"
+            >
+              <button class="btn btn-danger"
+                      name="operation"
+                      type="submit"
+                      value="clear-cache"
+                      i18n:translate=""
+              >Clear export cache</button>
+            </div>
+          </form>
+        </section>
+      </tal:options>
+    </metal:block>
+    <metal:block fill-slot="style_slot">
+      <link rel="stylesheet"
+            type="text/css"
+            tal:attributes="
+              href string:${context/portal_url}/++resource++uvnxs.publication/css/root.css;
+            "
+      />
+      <link rel="stylesheet"
+            type="text/css"
+            tal:attributes="
+              href string:${context/portal_url}/++resource++uvnxs.publication/html-export.css;
+            "
+      />
+    </metal:block>
+  </body>
+</html>

@@ -14,7 +14,7 @@ class TimeoutApiClient(jats_importexport_client.ApiClient):
         _request_timeout=None,
     ):
         if _request_timeout is None:
-            _request_timeout = (3.0, 15.0)  # connect, read seconds
+            _request_timeout = (3.0, 5 * 60.0)  # connect, read seconds
 
         return super().call_api(
             method,

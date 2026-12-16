@@ -161,4 +161,13 @@
       permission="cmf.ManagePortal"
       />
 
+  <browser:page
+      name="importexport-api-view"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".importexport_api_view.ImportExportApiView"
+      template="importexport_api_view.pt"
+      permission="zope2.View"
+      layer="uvnxs.publication.interfaces.IBrowserLayer"
+      />
+
 </configure>

@@ -17,8 +17,7 @@
     <value key="depends">plone</value>
   </records>
 
-  <record name="plone.types_not_searched"
-  >
+  <record name="plone.types_not_searched">
     <value purge="false">
       <element>Appendix</element>
       <element>AppendixGroup</element>

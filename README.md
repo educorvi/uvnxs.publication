@@ -47,6 +47,21 @@ Zusätzlich mappt das Importskript nach Plone-Standardfelder:
 
 Danach besitzt `Document` das JATS-Behavior.
 
+## 📦 JATS im Browser importieren und exportieren
+
+Die Ansicht `@@importexport-api-view` am Plone-Site-Root verwendet den in den
+Publikationseinstellungen konfigurierten JATS-Dienst. Der Dienst muss dieselbe
+Plone-Site als Speicher verwenden.
+
+- ZIP/OCF, JATS-XML und DOCX lassen sich in einen vorhandenen Ordner
+  importieren. Als Ziele werden nur Ordner angeboten.
+- Angemeldete Benutzer können lesbare Artikel als JATS-XML oder ZIP herunterladen.
+  Die Auswahl erfolgt per Pfad oder Webcode.
+- Das Verknüpfen verwandter Artikel gilt für die gesamte Site und erfordert
+  Verwaltungsrechte (`Manage Portal`).
+- Mit `Manage portal` lässt sich der Export-Cache nach Pfad oder Webcode oder
+  vollständig leeren.
+
 ## Importskript
 
 Beispiel:
