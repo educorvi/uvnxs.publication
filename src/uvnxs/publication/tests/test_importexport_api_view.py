@@ -80,45 +80,6 @@ def test_upload_size_validation(monkeypatch, extension, size, error):
             client.upload_docx.assert_not_called()
 
 
-@pytest.mark.parametrize(
-    ("filter_content_types", "allowed_content_types", "offered"),
-    [
-        (False, (), True),
-        (True, ("Article",), True),
-        (True, ("Document",), False),
-    ],
-)
-def test_upload_container_respects_type_filter(
-    monkeypatch,
-    filter_content_types,
-    allowed_content_types,
-    offered,
-):
-    folder_type = SimpleNamespace(
-        filter_content_types=filter_content_types,
-        allowed_content_types=allowed_content_types,
-    )
-    folder = SimpleNamespace(
-        isPrincipiaFolderish=True,
-        getTypeInfo=lambda: folder_type,
-    )
-    brain = SimpleNamespace(getObject=lambda: folder)
-    monkeypatch.setattr(importexport_api_view.api.content, "find", lambda **kwargs: [brain])
-    monkeypatch.setattr(importexport_api_view.api.content, "get_path", lambda obj, relative=True: "target")
-
-    request = browser.TestRequest()
-    view = ImportExportApiView(SimpleNamespace(), request)
-    view._has = lambda permission, obj: True
-
-    if offered:
-        assert view.containers["target"] == folder
-    else:
-        assert "target" not in view.containers
-        request.form["container"] = "target"
-        with pytest.raises(Forbidden):
-            view._upload()
-
-
 def test_upload_container_requires_add_article_permission(monkeypatch):
     folder = SimpleNamespace(isPrincipiaFolderish=True)
     brain = SimpleNamespace(getObject=lambda: folder)

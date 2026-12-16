@@ -198,7 +198,7 @@ class ImportExportApiView(BrowserView):
         else:
             # Add portal name to the path if it's missing
             portal_name = api.portal.get().getId()
-            path = path.rstrip("/")
+            path = path.lstrip("/")
             if not path.startswith(portal_name):
                 path = f"{portal_name}/{path}"
             matches = api.content.find(portal_type="Article", path=path)
@@ -262,7 +262,8 @@ class ImportExportApiView(BrowserView):
         if not self.can_link_and_clear:
             raise Forbidden()
         path = self._read_text_field_from_form("cache_path")
-        if path.rstrip("/").startswith(api.portal.get().getId()):
+        path = path.lstrip("/")
+        if path.startswith(api.portal.get().getId()):
             path = path[len(api.portal.get().getId()) + 1 :]
         webcode = self._read_text_field_from_form("cache_webcode")
         clear_all = self._read_text_field_from_form("clear_all") == "yes"
