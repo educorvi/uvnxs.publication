@@ -9,6 +9,19 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a62 (2026-12-16)
+
+
+### New features:
+
+- importexport-api-view [#9ee3c7a](https://github.com/educorvi/uvnxs.publication/issues/9ee3c7a)
+
+
+### Bug fixes:
+
+- improve race condition of cache clearing after modifying article [#23b8047](https://github.com/educorvi/uvnxs.publication/issues/23b8047)
+- exclude types from search [#eecd763](https://github.com/educorvi/uvnxs.publication/issues/eecd763)
+
 ## 1.0.0a61 (2026-12-09)
 
 
