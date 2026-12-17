@@ -60,11 +60,23 @@
       for=".content.article.IArticle"
       />
 
-  <!-- Clear export cache and update the Article modification date when a contained object is modified -->
+  <!-- Update the Article modification date when a child object is modified -->
   <subscriber
-      for="zope.container.interfaces.IContained
+      for="uvnxs.publication.content.common.IArticleChild
            zope.lifecycleevent.interfaces.IObjectModifiedEvent"
-      handler="uvnxs.publication.subscribers.article_ancestor_change_handler"
+      handler="uvnxs.publication.subscribers.propagate_modification_to_article"
+      />
+
+  <!-- Clear export cache when an Article is modified or deleted -->
+  <subscriber
+      for="uvnxs.publication.content.article.IArticle
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler="uvnxs.publication.subscribers.clear_export_cache"
+      />
+  <subscriber
+      for="uvnxs.publication.content.article.IArticle
+           OFS.interfaces.IObjectWillBeRemovedEvent"
+      handler="uvnxs.publication.subscribers.clear_export_cache"
       />
 
   <!-- Save jats and html on article version creation -->

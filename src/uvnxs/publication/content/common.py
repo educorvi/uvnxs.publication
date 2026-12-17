@@ -15,6 +15,10 @@ _LABEL_TITLE_RAW_DEFAULT = """    <label xmlns:mml="http://www.w3.org/1998/Math/
     </title>"""
 
 
+class IArticleChild(model.Schema):
+    """Marker interface for child objects of an Article."""
+
+
 class ICommon(model.Schema):
     """Interface: Title is displayed"""
 
@@ -27,7 +31,7 @@ class ICommon(model.Schema):
     )
 
 
-class ICommonSection(model.Schema):
+class ICommonSection(IArticleChild):
     """Interface: Title is not displayed.label_title_raw is used for display purposes."""
 
     title = schema.TextLine(
