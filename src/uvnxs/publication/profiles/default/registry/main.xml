@@ -28,7 +28,6 @@
       <element>Glossary</element>
       <element>RefList</element>
       <element>ArticleMedia</element>
-      <element>Section</element>
     </value>
   </record>
 </registry>
