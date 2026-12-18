@@ -6,9 +6,8 @@
 
 /* ===================== Sticky ====================== */
 
-body:has(.article-shell),
 body:has(.article-shell) *:has(.article-shell) {
-  overflow: visible !important;
+  overflow-x: clip !important;
 }
 
 @media (min-width: 48rem) {
