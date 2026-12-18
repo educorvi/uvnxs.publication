@@ -9,6 +9,18 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a63 (2026-12-18)
+
+
+### Bug fixes:
+
+- fix overflow bug in publications [#4f14efe](https://github.com/educorvi/uvnxs.publication/issues/4f14efe)
+
+
+### Internal:
+
+- remove old not working indexer source checkout [#5b2ba36](https://github.com/educorvi/uvnxs.publication/issues/5b2ba36)
+
 ## 1.0.0a62 (2026-12-16)
 
 
