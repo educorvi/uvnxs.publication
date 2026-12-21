@@ -8,21 +8,27 @@
 }
 
 .vur .vur-header-description-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-m);
   margin-bottom: var(--space-l);
 }
 
 .vur .vur-header-description-container .vur-header-description {
-  flex: 1;
+  display: inline;
+  margin: 0;
 }
 
-@media (min-width: 768px) {
-  .vur .vur-header-description-container {
-    flex-direction: row;
-  }
+.vur .vur-header-description-container .vur-header-text-button {
+  margin-left: 0.25em;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dguv-primary);
+  font: var(--font-xl-bold);
+  cursor: pointer;
+}
+
+.vur .vur-header-description-container .vur-header-text-button * {
+  color: var(--dguv-primary);
+  font: var(--font-xl-bold);
 }
 
 .vur .vur-header-description {
