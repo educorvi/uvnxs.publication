@@ -67,6 +67,18 @@
       handler="uvnxs.publication.subscribers.propagate_modification_to_article"
       />
 
+  <!-- Update the Article modification date when an ArticleMedia Image or File is modified -->
+  <subscriber
+      for="plone.app.contenttypes.interfaces.IImage
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler="uvnxs.publication.subscribers.propagate_to_article_if_article_media_child"
+      />
+  <subscriber
+      for="plone.app.contenttypes.interfaces.IFile
+           zope.lifecycleevent.interfaces.IObjectModifiedEvent"
+      handler="uvnxs.publication.subscribers.propagate_to_article_if_article_media_child"
+      />
+
   <!-- Clear export cache when an Article is modified or deleted -->
   <subscriber
       for="uvnxs.publication.content.article.IArticle

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .content.article import IArticle
+from .content.article_media import IArticleMedia
 from .content.common import IArticleChild
 from .views.common import get_api_client
 from Acquisition import aq_parent
@@ -159,6 +160,12 @@ def clear_export_cache(article, event):
     return
 
 
+def propagate_to_article_if_article_media_child(obj, event):
+    parent = aq_parent(obj)
+    if parent is not None and IArticleMedia.providedBy(parent):
+        propagate_modification_to_article(parent, event)
+
+
 def propagate_modification_to_article(obj, event):
     """
     Update the modified date of the ancestor Article and notify subscribers
@@ -191,7 +198,7 @@ def propagate_modification_to_article(obj, event):
             )
             # Notify that the ancestor Article has been modified, triggering subscribers
             synthetic_event = ObjectModifiedEvent(current_obj, Attributes(IArticle, "*"))
-            setattr(synthetic_event, "cache_already_cleared", True)
+            synthetic_event.cache_already_cleared = True
             notify(synthetic_event)
 
             return
