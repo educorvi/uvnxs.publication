@@ -1,6 +1,7 @@
 from plone import api
 
 import re
+import unicodedata
 
 
 def get_vur_landing_page():
@@ -66,23 +67,44 @@ def get_documents(folders):
 
 
 def get_text_matches(text, query, radius=200, max_matches=10):
+    if not text or not query:
+        return []
+
     try:
         pattern = re.compile(re.escape(query), re.IGNORECASE)
     except re.error:
         return []
 
+    def is_word_character(character):
+        return unicodedata.category(character)[0] in "LMN"
+
+    def javascript_offset(value, index):
+        return len(value[:index].encode("utf-16-le")) // 2
+
     snippets = []
     for i, match in enumerate(pattern.finditer(text)):
         if i >= max_matches:
             break
+
         start = max(0, match.start() - radius)
         end = min(len(text), match.end() + radius)
-        start_offset = match.start() - start
-        end_offset = match.end() - start
+
+        mark_start = match.start()
+        while mark_start > 0 and is_word_character(text[mark_start - 1]):
+            mark_start -= 1
+
+        mark_end = match.end()
+        while mark_end < len(text) and is_word_character(text[mark_end]):
+            mark_end += 1
+
+        start = min(start, mark_start)
+        end = max(end, mark_end)
         snippet_text = text[start:end]
         snippets.append({
-            "start": start_offset,
-            "end": end_offset,
+            "start": javascript_offset(snippet_text, match.start() - start),
+            "end": javascript_offset(snippet_text, match.end() - start),
+            "mark_start": javascript_offset(snippet_text, mark_start - start),
+            "mark_end": javascript_offset(snippet_text, mark_end - start),
             "snippet": snippet_text,
         })
     return snippets

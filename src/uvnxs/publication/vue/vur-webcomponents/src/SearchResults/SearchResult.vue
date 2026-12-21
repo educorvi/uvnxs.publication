@@ -2,7 +2,7 @@
 import type { SearchResult } from './types'
 
 defineProps<{ doc: SearchResult; expanded: boolean }>()
-defineEmits<{ expand: [] }>()
+defineEmits<{ expand: []; collapse: [] }>()
 
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString('de-DE', {
@@ -35,20 +35,27 @@ function formatDate(dateString: string) {
       <p
         v-for="(match, index) in doc.matches"
         :key="index"
-        :hidden="index >= 2 && !expanded"
+        :hidden="index >= 3 && !expanded"
         class="vur-documents-list__snippet"
       >
-        <span>... {{ match.snippet.substring(0, match.start) }}</span>
-        <mark>{{ match.snippet.substring(match.start, match.end) }} </mark>
-        <span>{{ match.snippet.substring(match.end) }} ...</span>
+        <span>... </span>
+        <span>{{ match.snippet.substring(0, match.mark_start ?? match.start) }}</span>
+        <mark>
+          {{ match.snippet.substring(match.mark_start ?? match.start, match.start) }}<strong>{{ match.snippet.substring(match.start, match.end) }}</strong>{{ match.snippet.substring(match.end, match.mark_end ?? match.end) }}
+        </mark>
+        <span>{{ match.snippet.substring(match.mark_end ?? match.end) }}</span>
+        <span> ...</span>
       </p>
       <button
-        v-if="doc.matches.length > 2 && !expanded"
+        v-if="doc.matches.length > 3"
         type="button"
-        class="btn btn-secondary btn-sm"
-        @click="$emit('expand')"
+        class="vur-documents-list__show-more"
+        @click="expanded ? $emit('collapse') : $emit('expand')"
       >
-        Weitere Auszüge anzeigen ({{ doc.matches.length - 2 }})
+        <i v-if="!expanded" class="ph ph-caret-down"></i>
+        <i v-else class="ph ph-caret-up"></i>
+        <span v-if="!expanded">{{ doc.matches.length - 3 }} weitere Fundstellen anzeigen</span>
+        <span v-else>Weniger anzeigen</span>
       </button>
     </div>
   </div>
@@ -101,16 +108,24 @@ function formatDate(dateString: string) {
   padding: var(--space-s, 0.5rem) 0;
 }
 
-.vur-documents-list__matches .vur-documents-list__snippet:not(:last-of-type) {
-  border-bottom: 1px solid var(--dguv-border, #555);
-}
-
-.vur-documents-list__matches .btn {
+.vur-documents-list__show-more  {
   margin-top: var(--space-l2, 2rem);
   height: auto;
   min-height: 0;
-  font-size: 1rem;
-  line-height: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--dguv-primary);
+  font: var(--font-m-bold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--space-s, 0.5rem);
+}
+
+.vur-documents-list__show-more * {
+  font: inherit;
+  color: inherit;
 }
 
 @media (min-width: 1024px) {

@@ -142,6 +142,7 @@ const filteredResults = computed(() => {
       :doc="doc"
       :expanded="expandedResults.has(doc)"
       @expand="expandedResults.add(doc)"
+      @collapse="expandedResults.delete(doc)"
     />
   </section>
 </template>
