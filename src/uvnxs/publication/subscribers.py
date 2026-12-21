@@ -113,16 +113,15 @@ def _clear_export_cache_after_commit(status, path):
         logger.error(f"Error clearing export cache for {path}: {e}")
 
 
-def _get_path(article, event) -> str | None:
+def _get_path(article, event) -> str:
     try:
         path = api.content.get_path(article, relative=True)
     except InvalidParameterError as exc:
         if not IRelationBrokenEvent.providedBy(event):
             logger.error(f"Invalid parameter for path of {article}: {exc}")
-            return None
         else:
             logger.warning(f"Relation broken for {article}: {exc}")
-            return None
+        raise exc
     return path
 
 
