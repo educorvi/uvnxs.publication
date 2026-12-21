@@ -233,4 +233,12 @@
       import_profile="uvnxs.publication:to_1022"
       />
 
+  <genericsetup:upgradeDepends
+      title="Add actions and tools to header"
+      profile="uvnxs.publication:default"
+      source="1022"
+      destination="1023"
+      import_profile="uvnxs.publication:to_1023"
+      />
+
 </configure>

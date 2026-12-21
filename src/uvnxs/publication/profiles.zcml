@@ -66,6 +66,13 @@
       directory="profiles/to_1022"
       />
 
+  <genericsetup:registerProfile
+      name="to_1023"
+      title="Add actions and tools to header"
+      provides="Products.GenericSetup.interfaces.EXTENSION"
+      directory="profiles/to_1023"
+      />
+
   <!-- Hide Uninstall Profile-->
   <utility
       factory=".setuphandlers.HiddenProfiles"

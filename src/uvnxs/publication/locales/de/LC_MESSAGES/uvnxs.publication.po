@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-16 11:42+0000\n"
+"POT-Creation-Date: 2026-12-21 10:29+0000\n"
 "PO-Revision-Date: 2026-05-15 16:14+0200\n"
 "Last-Translator: Julian Pollinger <EMAIL@ADDRESS>\n"
 "Language-Team: German <translation-team-de@lists.sourceforge.net>\n"
@@ -37,6 +37,15 @@ msgstr "Ein Dokument für die Bundesanstalt für Arbeitsschutz und Arbeitsmedizi
 #: uvnxs/publication/content/article.py:377
 msgid "Abstracts"
 msgstr "Kurzbeschreibungen"
+
+#: uvnxs/publication/profiles/default/actions.xml
+#: uvnxs/publication/profiles/to_1023/actions.xml
+msgid "Activate Tools"
+msgstr "Werkzeuge einschalten"
+
+#: uvnxs/publication/profiles.zcml:74
+msgid "Add actions and tools to header"
+msgstr ""
 
 #: uvnxs/publication/content/baua_document.py:23
 msgid "Additional Information"
@@ -197,7 +206,7 @@ msgstr "Zugehörigkeit des Co-Autors"
 msgid "Co-Author Surname"
 msgstr "Nachname des Co-Autors"
 
-#: uvnxs/publication/content/common.py:49
+#: uvnxs/publication/content/common.py:53
 msgid "Content"
 msgstr "Inhalt"
 
@@ -261,7 +270,7 @@ msgstr ""
 msgid "Empty Element [JATS XML: journal-meta/journal-id]"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:271
+#: uvnxs/publication/views/importexport_api_view.py:272
 msgid "Enter a path or webcode, or select Clear all entries. Do not select more than one option."
 msgstr "Geben Sie einen Pfad oder Webcode ein, oder wählen Sie Alle Einträge löschen. Nutzen Sie nicht mehr als eine Option."
 
@@ -269,7 +278,7 @@ msgstr "Geben Sie einen Pfad oder Webcode ein, oder wählen Sie Alle Einträge l
 msgid "Enter the webcode or article path (without domain) and download the desired format."
 msgstr "Geben Sie den Webcode oder den Pfad der Publikation ohne Domain an. Laden Sie anschließend das gewünschte Format herunter."
 
-#: uvnxs/publication/content/common.py:50
+#: uvnxs/publication/content/common.py:54
 msgid "Equals to content in the XML."
 msgstr "Entspricht content im XML."
 
@@ -384,7 +393,7 @@ msgstr "Unter-Kategorie / Unter-Rubrik"
 msgid "Journal Title"
 msgstr "Kategorie / Rubrik"
 
-#: uvnxs/publication/content/common.py:42
+#: uvnxs/publication/content/common.py:46
 msgid "Label and Title Raw"
 msgstr "Label und Titel (XML)"
 
@@ -546,7 +555,7 @@ msgstr "Sachgebiet"
 msgid "Section"
 msgstr "Abschnitt"
 
-#: uvnxs/publication/content/common.py:57
+#: uvnxs/publication/content/common.py:61
 msgid "Section ID"
 msgstr ""
 
@@ -607,7 +616,7 @@ msgstr "Titel der Zusammenfassung"
 msgid "Text"
 msgstr ""
 
-#: uvnxs/publication/content/common.py:58
+#: uvnxs/publication/content/common.py:62
 msgid "The ID of the section, equals to section-id in the XML."
 msgstr ""
 
@@ -615,7 +624,7 @@ msgstr ""
 msgid "The JATS service could not complete the request."
 msgstr "Der JATS Service konnte die Anfrage nicht beenden."
 
-#: uvnxs/publication/content/common.py:43
+#: uvnxs/publication/content/common.py:47
 msgid "The XML content for the label and title."
 msgstr "Der XML-Inhalt für Label und Titel."
 
@@ -623,7 +632,7 @@ msgstr "Der XML-Inhalt für Label und Titel."
 msgid "The article cannot be displayed in HTML format because the body is missing."
 msgstr "Die Publikation kann nicht angezeigt werden, da der Textkörper fehlt."
 
-#: uvnxs/publication/views/importexport_api_view.py:279
+#: uvnxs/publication/views/importexport_api_view.py:280
 msgid "The cache could not be cleared because more than one article matches the provided webcode."
 msgstr "Der Zwischenspeicher konnte nicht geleert werden, da mehr als eine Publikation mit dem angegebenen Webcode übereinstimmt."
 
@@ -631,7 +640,7 @@ msgstr "Der Zwischenspeicher konnte nicht geleert werden, da mehr als eine Publi
 msgid "The cache stores the automatically generated HTML and PDF of a publication to speed up subsequent requests."
 msgstr "Der Cache speichert das automatisch generierte HTML und PDF einer Publikation zwischen, um nachfolgende Zugriffe zu beschleunigen."
 
-#: uvnxs/publication/views/importexport_api_view.py:283
+#: uvnxs/publication/views/importexport_api_view.py:284
 msgid "The export cache was cleared."
 msgstr "Der Zwischenspeicher wurde geleert."
 
@@ -643,11 +652,11 @@ msgstr "Es können maximal 512 MiB hochgeladen werden."
 msgid "The raw XML content of the Front section."
 msgstr ""
 
-#: uvnxs/publication/content/common.py:35
+#: uvnxs/publication/content/common.py:39
 msgid "The title is only used to generate an ID. Once the ID is generated, the title can be changed without changing the ID. The title is not used for display purposes. For changing the displayed title, use the label and title xml field."
 msgstr "Der Titel wird nur verwendet, um eine ID zu generieren. Nachdem die ID generiert wurde, kann der Titel geändert werden, ohne dass die ID verändert wird. Der Titel wird nicht angezeigt. Um den angezeigten Titel zu ändern, verwenden Sie das XML-Feld für Label und Titel."
 
-#: uvnxs/publication/content/common.py:23
+#: uvnxs/publication/content/common.py:27
 msgid "The title is used to generate an ID. Once the ID is generated, the title can be changed without changing the ID. The title is not used for display purposes."
 msgstr "Der Titel wird verwendet, um die ID zu generieren. Nachdem die ID generiert wurde, kann der Titel geändert werden, ohne dass die ID verändert wird. Der Titel wird nicht angezeigt."
 
@@ -655,7 +664,7 @@ msgstr "Der Titel wird verwendet, um die ID zu generieren. Nachdem die ID generi
 msgid "The title of the article. Besides being the main heading, it is used to generate a unique ID (once upon creation). [JATS XML: article-meta/title-group/article-title]"
 msgstr "Der Titel der Publikation. Wird als Hauptüberschrift verwendet. Außerdem wird aus dem Titel eine eindeutige ID generiert (einmalig bei der Erstellung). [JATS XML: article-meta/title-group/article-title]"
 
-#: uvnxs/publication/content/common.py:68
+#: uvnxs/publication/content/common.py:72
 msgid "The type of the section, equals to sec-type, app-type or content-type in the XML"
 msgstr "Der Typ des Abschnitts, entspricht sec-type, app-type oder content-type im XML"
 
@@ -676,7 +685,7 @@ msgid "The webcode or path does not identify any viewable article."
 msgstr "Der Webcode oder Pfad identifiziert keine Publikation."
 
 #: uvnxs/publication/content/article.py:104
-#: uvnxs/publication/content/common.py:22
+#: uvnxs/publication/content/common.py:26
 #: uvnxs/publication/views/jats_list_view.pt:14
 msgid "Title"
 msgstr "Titel"
@@ -689,7 +698,7 @@ msgstr "Um den Cache einer bestimmten Publikation zu löschen, geben Sie deren W
 msgid "To clear the entire cache, select \"Clear all entries.\""
 msgstr "Um den gesamten Cache zu leeren, wählen Sie „Alle Einträge löschen“."
 
-#: uvnxs/publication/content/common.py:67
+#: uvnxs/publication/content/common.py:71
 msgid "Type"
 msgstr "Typ"
 
