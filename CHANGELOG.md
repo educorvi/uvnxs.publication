@@ -9,6 +9,23 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a64 (2026-12-21)
+
+
+### New features:
+
+- styles for dguv hints [#e5f12ca](https://github.com/educorvi/uvnxs.publication/issues/e5f12ca)
+
+
+### Bug fixes:
+
+- persist actions in xml, upgrade step [#33ad7af](https://github.com/educorvi/uvnxs.publication/issues/33ad7af)
+- add missing subscriber for articlemedia children [#a8307f7](https://github.com/educorvi/uvnxs.publication/issues/a8307f7)
+- fix upgrade step for old system states [#ccc1113](https://github.com/educorvi/uvnxs.publication/issues/ccc1113)
+- subscriber of modify/delete event raises exception [#dcc87b6](https://github.com/educorvi/uvnxs.publication/issues/dcc87b6)
+- correctly register subscribers to clear cache and propagate modification to article [#dd18faa](https://github.com/educorvi/uvnxs.publication/issues/dd18faa)
+- add facetedsearch to metadata dependencies [#1f54e56](https://github.com/educorvi/uvnxs.publication/issues/1f54e56)
+
 ## 1.0.0a63 (2026-12-18)
 
 
