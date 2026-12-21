@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from .content.article import IArticle
+from .content.article_media import IArticleMedia
+from .content.common import IArticleChild
 from .views.common import get_api_client
 from Acquisition import aq_parent
 from DateTime import DateTime
@@ -12,7 +14,10 @@ from plone.app.versioningbehavior.utils import get_change_note
 from plone.rest.interfaces import IAPIRequest
 from uvnxs.publication import logger
 from z3c.relationfield.interfaces import IRelationBrokenEvent
+from zope.event import notify
 from zope.globalrequest import getRequest
+from zope.lifecycleevent import Attributes
+from zope.lifecycleevent import ObjectModifiedEvent
 
 import jats_importexport_client
 import transaction
@@ -81,7 +86,24 @@ def recreate_hidden_fields_on_delete(article, event):
     recreate_hidden_field(related_items_translations_sources, "related_articles_translations")
 
 
+def _clear_export_cache_before_commit(path):
+    """
+    Clear the export cache immediately before transaction commit.
+    Usage: transaction.get().addBeforeCommitHook(_clear_export_cache_before_commit, args=(path,))
+    """
+    try:
+        api_instance = jats_importexport_client.CacheManagementApi(get_api_client())
+        api_instance.clear_export_cache(path=path)
+    except Exception as e:
+        logger.error(f"Error clearing export cache before commit for {path}: {e}")
+
+
 def _clear_export_cache_after_commit(status, path):
+    """
+    Clear the export cache after a successful transaction commit.
+
+    Usage: transaction.get().addAfterCommitHook(_clear_export_cache_after_commit, args=(path,))
+    """
     if not status:
         return
     try:
@@ -91,40 +113,98 @@ def _clear_export_cache_after_commit(status, path):
         logger.error(f"Error clearing export cache for {path}: {e}")
 
 
-def article_ancestor_change_handler(obj, event):
-    """
-    Event handler to clear the export cache and update the modified date for the 'Article' ancestor of a modified object
-    """
-    request = getRequest()
+def _get_path(article, event) -> str:
+    try:
+        path = api.content.get_path(article, relative=True)
+    except InvalidParameterError as exc:
+        if not IRelationBrokenEvent.providedBy(event):
+            logger.error(f"Invalid parameter for path of {article}: {exc}")
+        else:
+            logger.warning(f"Relation broken for {article}: {exc}")
+        raise exc
+    return path
 
+
+def clear_export_cache(article, event):
+    # Skip invalidation for API requests that explicitly suppress cache clearing
+    request = getRequest()
     suppress_invalidation = (
         request is not None
         and IAPIRequest.providedBy(request)
         and request.getHeader("X-UVNXS-Suppress-Cache-Invalidation") == "1"
     )
+    if suppress_invalidation:
+        return
+
+    path = _get_path(article, event)
+    if path is None:
+        return
+
+    # Child changes are already handled by propagate_modification_to_article(),
+    # which registers an after-commit for cache invalidation before notifying the synthetic Article event.
+    # any subsequent after-commit hooks from article handlers act on an empty cache
+    if not getattr(event, "cache_already_cleared", False):
+        # after-commit-hook is correct to avoid race conditions, before-commit-hook is only needed for vectorindexer
+        # (which also registers after-commit-hooks which need to run after cache clearing, but after-commit-hook order
+        # is not guaranteed if all hooks are registered by article modified handlers (which do not run in deterministic order))
+        transaction.get().addBeforeCommitHook(
+            _clear_export_cache_before_commit,
+            args=(path,),
+        )
+
+        transaction.get().addAfterCommitHook(
+            _clear_export_cache_after_commit,
+            args=(path,),
+        )
+    return
+
+
+def propagate_to_article_if_article_media_child(obj, event):
+    parent = aq_parent(obj)
+    if parent is not None and IArticleMedia.providedBy(parent):
+        propagate_modification_to_article(parent, event)
+
+
+def propagate_modification_to_article(obj, event):
+    """
+    Update the modified date of the ancestor Article and notify subscribers
+
+    The notification triggers Article modification handling
+    """
+    # Skip propagation for API requests that explicitly suppress cache invalidation
+    request = getRequest()
+    suppress_invalidation = (
+        request is not None
+        and IAPIRequest.providedBy(request)
+        and request.getHeader("X-UVNXS-Suppress-Cache-Invalidation") == "1"
+    )
+    if suppress_invalidation:
+        return
 
     current_obj = obj
     while current_obj is not None:
         if IArticle.providedBy(current_obj):
-            # clear the export cache for the Article ancestor if not suppressed
-            if not suppress_invalidation or IRelationBrokenEvent.providedBy(event):
-                try:
-                    path = api.content.get_path(current_obj, relative=True)
-                except InvalidParameterError as exc:
-                    if not IRelationBrokenEvent.providedBy(event):
-                        logger.error(f"Invalid parameter for path of {current_obj}: {exc}")
-                        return
-                    else:
-                        logger.warning(f"Relation broken for {current_obj}: {exc}")
-                        return
-                transaction.get().addAfterCommitHook(
-                    _clear_export_cache_after_commit,
-                    args=(path,),
-                )
             # update the modified date for the Article ancestor
             current_obj.setModificationDate(DateTime())
             current_obj.reindexObject(idxs=["modified"])
+
+            path = _get_path(current_obj, event)
+            if path is None:
+                return
+            transaction.get().addAfterCommitHook(
+                _clear_export_cache_after_commit,
+                args=(path,),
+            )
+            # Notify that the ancestor Article has been modified, triggering subscribers
+            synthetic_event = ObjectModifiedEvent(current_obj, Attributes(IArticle, "*"))
+            synthetic_event.cache_already_cleared = True
+            notify(synthetic_event)
+
             return
+        elif not IArticleChild.providedBy(current_obj):
+            logger.warning(f"Subscriber received an object that is not an Article child: {current_obj}")
+            return
+
         # Traverse up the acquisition chain
         current_obj = aq_parent(current_obj)
 

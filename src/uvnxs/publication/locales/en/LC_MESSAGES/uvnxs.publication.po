@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-16 11:42+0000\n"
+"POT-Creation-Date: 2026-12-21 10:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -32,6 +32,15 @@ msgstr ""
 
 #: uvnxs/publication/content/article.py:377
 msgid "Abstracts"
+msgstr ""
+
+#: uvnxs/publication/profiles/default/actions.xml
+#: uvnxs/publication/profiles/to_1023/actions.xml
+msgid "Activate Tools"
+msgstr ""
+
+#: uvnxs/publication/profiles.zcml:74
+msgid "Add actions and tools to header"
 msgstr ""
 
 #: uvnxs/publication/content/baua_document.py:23
@@ -193,7 +202,7 @@ msgstr ""
 msgid "Co-Author Surname"
 msgstr ""
 
-#: uvnxs/publication/content/common.py:49
+#: uvnxs/publication/content/common.py:53
 msgid "Content"
 msgstr ""
 
@@ -257,7 +266,7 @@ msgstr ""
 msgid "Empty Element [JATS XML: journal-meta/journal-id]"
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:271
+#: uvnxs/publication/views/importexport_api_view.py:272
 msgid "Enter a path or webcode, or select Clear all entries. Do not select more than one option."
 msgstr ""
 
@@ -265,7 +274,7 @@ msgstr ""
 msgid "Enter the webcode or article path (without domain) and download the desired format."
 msgstr ""
 
-#: uvnxs/publication/content/common.py:50
+#: uvnxs/publication/content/common.py:54
 msgid "Equals to content in the XML."
 msgstr ""
 
@@ -380,7 +389,7 @@ msgstr ""
 msgid "Journal Title"
 msgstr ""
 
-#: uvnxs/publication/content/common.py:42
+#: uvnxs/publication/content/common.py:46
 msgid "Label and Title Raw"
 msgstr ""
 
@@ -542,7 +551,7 @@ msgstr ""
 msgid "Section"
 msgstr ""
 
-#: uvnxs/publication/content/common.py:57
+#: uvnxs/publication/content/common.py:61
 msgid "Section ID"
 msgstr ""
 
@@ -603,7 +612,7 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: uvnxs/publication/content/common.py:58
+#: uvnxs/publication/content/common.py:62
 msgid "The ID of the section, equals to section-id in the XML."
 msgstr ""
 
@@ -611,7 +620,7 @@ msgstr ""
 msgid "The JATS service could not complete the request."
 msgstr ""
 
-#: uvnxs/publication/content/common.py:43
+#: uvnxs/publication/content/common.py:47
 msgid "The XML content for the label and title."
 msgstr ""
 
@@ -619,7 +628,7 @@ msgstr ""
 msgid "The article cannot be displayed in HTML format because the body is missing."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:279
+#: uvnxs/publication/views/importexport_api_view.py:280
 msgid "The cache could not be cleared because more than one article matches the provided webcode."
 msgstr ""
 
@@ -627,7 +636,7 @@ msgstr ""
 msgid "The cache stores the automatically generated HTML and PDF of a publication to speed up subsequent requests."
 msgstr ""
 
-#: uvnxs/publication/views/importexport_api_view.py:283
+#: uvnxs/publication/views/importexport_api_view.py:284
 msgid "The export cache was cleared."
 msgstr ""
 
@@ -639,11 +648,11 @@ msgstr ""
 msgid "The raw XML content of the Front section."
 msgstr ""
 
-#: uvnxs/publication/content/common.py:35
+#: uvnxs/publication/content/common.py:39
 msgid "The title is only used to generate an ID. Once the ID is generated, the title can be changed without changing the ID. The title is not used for display purposes. For changing the displayed title, use the label and title xml field."
 msgstr ""
 
-#: uvnxs/publication/content/common.py:23
+#: uvnxs/publication/content/common.py:27
 msgid "The title is used to generate an ID. Once the ID is generated, the title can be changed without changing the ID. The title is not used for display purposes."
 msgstr ""
 
@@ -651,7 +660,7 @@ msgstr ""
 msgid "The title of the article. Besides being the main heading, it is used to generate a unique ID (once upon creation). [JATS XML: article-meta/title-group/article-title]"
 msgstr ""
 
-#: uvnxs/publication/content/common.py:68
+#: uvnxs/publication/content/common.py:72
 msgid "The type of the section, equals to sec-type, app-type or content-type in the XML"
 msgstr ""
 
@@ -672,7 +681,7 @@ msgid "The webcode or path does not identify any viewable article."
 msgstr ""
 
 #: uvnxs/publication/content/article.py:104
-#: uvnxs/publication/content/common.py:22
+#: uvnxs/publication/content/common.py:26
 #: uvnxs/publication/views/jats_list_view.pt:14
 msgid "Title"
 msgstr ""
@@ -685,7 +694,7 @@ msgstr ""
 msgid "To clear the entire cache, select \"Clear all entries.\""
 msgstr ""
 
-#: uvnxs/publication/content/common.py:67
+#: uvnxs/publication/content/common.py:71
 msgid "Type"
 msgstr ""
 

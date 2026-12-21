@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<object xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+        meta_type="Plone Actions Tool"
+        name="portal_actions"
+        i18n:domain="uvnxs.publication"
+>
+  <object meta_type="CMF Action Category"
+          name="object_buttons"
+  >
+    <object meta_type="CMF Action"
+            name="changedisplay"
+            i18n:domain="uvnxs.publication"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Activate Tools</property>
+      <property name="description" />
+      <property name="url_expr">string:${object_url}/@@jats-html-edit-view</property>
+      <property name="link_target" />
+      <property name="icon_expr">string:plone-edit</property>
+      <property name="available_expr">python:context.portal_type == 'Article'</property>
+      <property name="permissions">
+        <element value="Modify portal content" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+  </object>
+
+  <object meta_type="CMF Action Category"
+          name="object"
+  >
+    <object meta_type="CMF Action"
+            name="importexport"
+            i18n:domain="uvnxs.publication"
+    >
+      <property name="title"
+                i18n:translate=""
+      >Import/Export</property>
+      <property name="description" />
+      <property name="url_expr">string:${portal_url}/@@importexport-api-view</property>
+      <property name="link_target" />
+      <property name="icon_expr">string:arrow-left-right</property>
+      <property name="available_expr">python:not context.restrictedTraverse('@@plone_portal_state').anonymous()</property>
+      <property name="permissions">
+        <element value="View" />
+      </property>
+      <property name="visible">True</property>
+    </object>
+  </object>
+</object>
