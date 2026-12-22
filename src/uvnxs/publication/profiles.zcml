@@ -60,13 +60,6 @@
       />
 
   <genericsetup:registerProfile
-      name="to_1022"
-      title="Exclude types from search"
-      provides="Products.GenericSetup.interfaces.EXTENSION"
-      directory="profiles/to_1022"
-      />
-
-  <genericsetup:registerProfile
       name="to_1023"
       title="Add actions and tools to header"
       provides="Products.GenericSetup.interfaces.EXTENSION"
