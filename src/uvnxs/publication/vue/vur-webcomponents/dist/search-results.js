@@ -3121,13 +3121,19 @@ function Do(e) {
 var Oo = { class: "vur-documents-list__item" }, ko = ["href"], Ao = { class: "vur-documents-list__item-content" }, jo = { class: "vur-documents-list__article-id" }, Mo = { class: "vur-documents-list__title" }, No = { class: "vur-documents-list__item-dates" }, Po = { key: 0 }, Fo = { key: 1 }, Io = {
 	key: 0,
 	class: "vur-documents-list__matches"
-}, Lo = ["hidden"], Ro = /*@__PURE__*/ Jn({
+}, Lo = ["hidden"], Ro = {
+	key: 0,
+	class: "ph ph-caret-down"
+}, zo = {
+	key: 1,
+	class: "ph ph-caret-up"
+}, Bo = { key: 2 }, Vo = { key: 3 }, Ho = /*@__PURE__*/ Jn({
 	__name: "SearchResult",
 	props: {
 		doc: {},
 		expanded: { type: Boolean }
 	},
-	emits: ["expand"],
+	emits: ["expand", "collapse"],
 	setup(e) {
 		function t(e) {
 			return new Date(e).toLocaleDateString("de-DE", {
@@ -3141,38 +3147,44 @@ var Oo = { class: "vur-documents-list__item" }, ko = ["href"], Ao = { class: "vu
 			class: "text-black text-decoration-none"
 		}, [Z("div", Ao, [Z("p", jo, j(e.doc.article_id), 1), Z("h3", Mo, j(e.doc.title), 1)]), Z("div", No, [e.doc.pub_date ? (Y(), X("div", Po, [r[1] ||= Z("span", null, "Ausgabedatum: ", -1), Z("strong", null, j(t(e.doc.pub_date)), 1)])) : Qi("", !0), e.doc.pub_date_updated ? (Y(), X("div", Fo, [r[2] ||= Z("span", null, "Aktualisierte Fassung: ", -1), Z("strong", null, j(t(e.doc.pub_date_updated)), 1)])) : Qi("", !0)])], 8, ko), e.doc.matches?.length ? (Y(), X("div", Io, [(Y(!0), X(K, null, xr(e.doc.matches, (t, n) => (Y(), X("p", {
 			key: n,
-			hidden: n >= 2 && !e.expanded,
+			hidden: n >= 3 && !e.expanded,
 			class: "vur-documents-list__snippet"
 		}, [
-			Z("span", null, "... " + j(t.snippet.substring(0, t.start)), 1),
-			Z("mark", null, j(t.snippet.substring(t.start, t.end)), 1),
-			Z("span", null, j(t.snippet.substring(t.end)) + " ...", 1)
-		], 8, Lo))), 128)), e.doc.matches.length > 2 && !e.expanded ? (Y(), X("button", {
+			r[3] ||= Z("span", null, "... ", -1),
+			Z("span", null, j(t.snippet.substring(0, t.mark_start ?? t.start)), 1),
+			Z("mark", null, [
+				Zi(j(t.snippet.substring(t.mark_start ?? t.start, t.start)), 1),
+				Z("strong", null, j(t.snippet.substring(t.start, t.end)), 1),
+				Zi(j(t.snippet.substring(t.end, t.mark_end ?? t.end)), 1)
+			]),
+			Z("span", null, j(t.snippet.substring(t.mark_end ?? t.end)), 1),
+			r[4] ||= Z("span", null, " ...", -1)
+		], 8, Lo))), 128)), e.doc.matches.length > 3 ? (Y(), X("button", {
 			key: 0,
 			type: "button",
-			class: "btn btn-secondary btn-sm",
-			onClick: r[0] ||= (e) => n.$emit("expand")
-		}, " Weitere Auszüge anzeigen (" + j(e.doc.matches.length - 2) + ") ", 1)) : Qi("", !0)])) : Qi("", !0)]));
+			class: "vur-documents-list__show-more",
+			onClick: r[0] ||= (t) => e.expanded ? n.$emit("collapse") : n.$emit("expand")
+		}, [e.expanded ? (Y(), X("i", zo)) : (Y(), X("i", Ro)), e.expanded ? (Y(), X("span", Vo, "Weniger anzeigen")) : (Y(), X("span", Bo, j(e.doc.matches.length - 3) + " weitere Fundstellen anzeigen", 1))])) : Qi("", !0)])) : Qi("", !0)]));
 	}
-}), zo = (e, t) => {
+}), Uo = (e, t) => {
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, Bo = /*#__PURE__*/ zo(Ro, [["__scopeId", "data-v-00bdb243"]]);
+}, Wo = /*#__PURE__*/ Uo(Ho, [["__scopeId", "data-v-bc3cb544"]]);
 // src/components/load-dguv-components.ts
-async function Vo() {
+async function Go() {
 	await import("./dguv-elements-NFR3qj8_.js"), await customElements.whenDefined("dguv-multi-select");
 }
 // src/components/MultiSelect.vue?vue&type=script&setup=true&lang.ts
-var Ho = ["id", "for"], Uo = [
+var Ko = ["id", "for"], qo = [
 	"input-id",
 	"labelledby",
 	".options",
 	".value"
-], Wo = {
+], Jo = {
 	key: 1,
 	disabled: ""
-}, Go = /* @__PURE__ */ Jn({
+}, Yo = /* @__PURE__ */ Jn({
 	__name: "MultiSelect",
 	props: /*@__PURE__*/ Dr({
 		id: {},
@@ -3186,7 +3198,7 @@ var Ho = ["id", "for"], Uo = [
 	setup(e) {
 		let t = /* @__PURE__ */ Wt(!1);
 		dr(async () => {
-			await Vo(), t.value = !0;
+			await Go(), t.value = !0;
 		});
 		let n = e, r = Yn(), i = Ca(() => n.id ?? `multi-select-${r}`), a = Kr(e, "modelValue"), o = Ca(() => n.options.map((e) => ({
 			value: e,
@@ -3204,7 +3216,7 @@ var Ho = ["id", "for"], Uo = [
 		return (n, r) => (Y(), X("div", null, [Z("label", {
 			id: `${i.value}-label`,
 			for: `${i.value}-multi-select`
-		}, j(e.label), 9, Ho), t.value ? (Y(), X("dguv-multi-select", {
+		}, j(e.label), 9, Ko), t.value ? (Y(), X("dguv-multi-select", {
 			key: 0,
 			ref_key: "element",
 			ref: c,
@@ -3213,16 +3225,16 @@ var Ho = ["id", "for"], Uo = [
 			".options": o.value,
 			".value": a.value,
 			placeholder: "Auswählen"
-		}, null, 40, Uo)) : (Y(), X("input", Wo))]));
+		}, null, 40, qo)) : (Y(), X("input", Jo))]));
 	}
-}), Ko = [
+}), Xo = [
 	"rubrik",
 	"fachbereich",
 	"sachgebiet"
-], qo = { class: "vur-filter-section" }, Jo = { class: "vur-filter-section__filters" }, Yo = { class: "vur-filter-section__header d-flex flex-wrap align-items-baseline justify-content-between gap-3" }, Xo = { class: "vur-filter-section__sorting d-flex flex-wrap align-items-center justify-content-between gap-3" }, Zo = {
+], Zo = { class: "vur-filter-section" }, Qo = { class: "vur-filter-section__filters" }, $o = { class: "vur-filter-section__header d-flex flex-wrap align-items-baseline justify-content-between gap-3" }, es = { class: "vur-filter-section__sorting d-flex flex-wrap align-items-center justify-content-between gap-3" }, ts = {
 	"aria-live": "polite",
 	"aria-atomic": "true"
-}, Qo = { class: "vur-filter-section__results-count" }, $o = { class: "vur-filter-section__sort d-flex align-items-center gap-3" }, es = ["selected"], ts = ["selected"], ns = ["selected"], rs = ["selected"], is = /*#__PURE__*/ zo(/* @__PURE__ */ Jn({
+}, ns = { class: "vur-filter-section__results-count" }, rs = { class: "vur-filter-section__sort d-flex align-items-center gap-3" }, is = ["selected"], as = ["selected"], os = ["selected"], ss = ["selected"], cs = /*#__PURE__*/ Uo(/* @__PURE__ */ Jn({
 	__name: "SearchFilters",
 	props: /*@__PURE__*/ Dr({
 		filters: {},
@@ -3246,10 +3258,10 @@ var Ho = ["id", "for"], Uo = [
 			for (let i of n.filters) r[i.id] = i.id === e ? t : i.selected;
 			i("selection-change", r);
 		}
-		return (t, n) => (Y(), X("section", qo, [Z("div", Jo, [Z("div", Yo, [Z("h2", null, j(e.filterHeading), 1), n[1] ||= Z("p", { class: "small" }, "Mehrfachauswahl erweitert die Trefferliste.", -1)]), Z("div", {
+		return (t, n) => (Y(), X("section", Zo, [Z("div", Qo, [Z("div", $o, [Z("h2", null, j(e.filterHeading), 1), n[1] ||= Z("p", { class: "small" }, "Mehrfachauswahl erweitert die Trefferliste.", -1)]), Z("div", {
 			class: "vur-filter-section__filterlist",
 			style: de({ "--filter-columns": e.filters.length })
-		}, [(Y(!0), X(K, null, xr(e.filters, (e) => (Y(), Ui(Go, {
+		}, [(Y(!0), X(K, null, xr(e.filters, (e) => (Y(), Ui(Yo, {
 			key: e.id,
 			id: e.id,
 			label: e.label,
@@ -3264,12 +3276,12 @@ var Ho = ["id", "for"], Uo = [
 			"model-value",
 			"class",
 			"onUpdate:modelValue"
-		]))), 128))], 4)]), Z("div", Xo, [Z("div", Zo, [
+		]))), 128))], 4)]), Z("div", es, [Z("div", ts, [
 			Z("strong", null, j(e.totalCount), 1),
 			n[3] ||= Zi(" Dokumente ", -1),
 			n[4] ||= Z("span", { "aria-hidden": "true" }, " • ", -1),
-			Z("span", Qo, [Z("strong", null, j(e.filteredCount), 1), n[2] ||= Zi(" nach Filtern ", -1)])
-		]), Z("label", $o, [n[5] ||= Z("strong", null, "Sortieren nach", -1), An(Z("select", {
+			Z("span", ns, [Z("strong", null, j(e.filteredCount), 1), n[2] ||= Zi(" nach Filtern ", -1)])
+		]), Z("label", rs, [n[5] ||= Z("strong", null, "Sortieren nach", -1), An(Z("select", {
 			"onUpdate:modelValue": n[0] ||= (e) => r.value = e,
 			class: "form-select"
 		}, [
@@ -3277,31 +3289,31 @@ var Ho = ["id", "for"], Uo = [
 				key: 0,
 				value: "score",
 				selected: r.value === "score"
-			}, " Relevanz ", 8, es)),
+			}, " Relevanz ", 8, is)),
 			Z("option", {
 				value: "article_id",
 				selected: r.value === "article_id"
-			}, "Nummer", 8, ts),
+			}, "Nummer", 8, as),
 			Z("option", {
 				value: "title",
 				selected: r.value === "title"
-			}, "Titel", 8, ns),
+			}, "Titel", 8, os),
 			Z("option", {
 				value: "pub_date",
 				selected: r.value === "pub_date"
-			}, "Ausgabedatum", 8, rs)
+			}, "Ausgabedatum", 8, ss)
 		], 512), [[_o, r.value]])])])]));
 	}
 }), [["__scopeId", "data-v-a484c582"]]);
 // src/helpers.ts
-function as(e, t) {
+function ls(e, t) {
 	return t.some((t) => e.includes(t));
 }
 // src/SearchResults/SearchResults.ce.vue?vue&type=script&setup=true&lang.ts
-var os = {
+var us = {
 	class: "vur-documents-list",
 	"aria-label": "Suchergebnisse"
-}, ss = /* @__PURE__ */ fo(/* @__PURE__ */ Jn({
+}, ds = /* @__PURE__ */ fo(/* @__PURE__ */ Jn({
 	__name: "SearchResults.ce",
 	props: {
 		searchResults: {
@@ -3359,7 +3371,7 @@ var os = {
 		}, { immediate: !0 });
 		let i = /* @__PURE__ */ Wt(/* @__PURE__ */ new Set()), a = Ca(() => JSON.parse(t.searchResults)), o = Ca(() => {
 			let e = JSON.parse(t.rubrikenOptions ?? "[]"), r = JSON.parse(t.fachbereicheOptions), i = JSON.parse(t.sachgebieteOptions), a = r, o = i;
-			return n.value.rubrik.length > 0 && (a = a.filter((e) => as(e.rubriken, n.value.rubrik)), o = o.filter((e) => as(e.rubriken, n.value.rubrik))), n.value.fachbereich.length > 0 && (o = o.filter((e) => as(e.fachbereiche, n.value.fachbereich))), {
+			return n.value.rubrik.length > 0 && (a = a.filter((e) => ls(e.rubriken, n.value.rubrik)), o = o.filter((e) => ls(e.rubriken, n.value.rubrik))), n.value.fachbereich.length > 0 && (o = o.filter((e) => ls(e.fachbereiche, n.value.fachbereich))), {
 				rubrik: e,
 				fachbereich: a.map((e) => e.name),
 				sachgebiet: o.map((e) => e.name)
@@ -3368,7 +3380,7 @@ var os = {
 			rubrik: "Kategorie",
 			fachbereich: "Branche",
 			sachgebiet: "Thema"
-		}, c = Ca(() => Ko.filter((e) => e !== "rubrik" || t.rubrikenOptions !== void 0).map((e) => ({
+		}, c = Ca(() => Xo.filter((e) => e !== "rubrik" || t.rubrikenOptions !== void 0).map((e) => ({
 			id: e,
 			label: s[e],
 			options: o.value[e],
@@ -3376,7 +3388,7 @@ var os = {
 		})));
 		Ln(a, () => i.value.clear());
 		let l = Ca(() => {
-			let e = Ko.map((e) => [e, new Set(n.value[e])]);
+			let e = Xo.map((e) => [e, new Set(n.value[e])]);
 			return a.value.filter((t) => e.every(([e, n]) => n.size === 0 || n.has(t[e] ?? ""))).sort((e, t) => {
 				let n = String(e[r.value] ?? ""), i = String(t[r.value] ?? "");
 				switch (r.value) {
@@ -3386,7 +3398,7 @@ var os = {
 				}
 			});
 		});
-		return (t, o) => (Y(), X(K, null, [Q(is, {
+		return (t, o) => (Y(), X(K, null, [Q(cs, {
 			"sort-by": r.value,
 			"onUpdate:sortBy": o[0] ||= (e) => r.value = e,
 			filters: c.value,
@@ -3402,16 +3414,18 @@ var os = {
 			"hide-relevance",
 			"total-count",
 			"filtered-count"
-		]), Z("section", os, [(Y(!0), X(K, null, xr(l.value, (e) => (Y(), Ui(Bo, {
+		]), Z("section", us, [(Y(!0), X(K, null, xr(l.value, (e) => (Y(), Ui(Wo, {
 			key: e.uid,
 			doc: e,
 			expanded: i.value.has(e),
-			onExpand: (t) => i.value.add(e)
+			onExpand: (t) => i.value.add(e),
+			onCollapse: (t) => i.value.delete(e)
 		}, null, 8, [
 			"doc",
 			"expanded",
-			"onExpand"
+			"onExpand",
+			"onCollapse"
 		]))), 128))])], 64));
 	}
 }), { shadowRoot: !1 });
-customElements.define("search-results", ss);
+customElements.define("search-results", ds);

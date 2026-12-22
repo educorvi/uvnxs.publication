@@ -97,11 +97,14 @@ The complete TypeScript definitions are in
 | `rubrik` | `string` | Rubrik filter value |
 | `fachbereich` | `string` | Fachbereich filter value |
 | `sachgebiet` | `string` | Sachgebiet filter value |
-| `matches` | `{ snippet: string, start: number, end: number }[]` | Excerpts and highlight offsets |
+| `matches` | `{ snippet: string, start: number, end: number, mark_start?: number, mark_end?: number }[]` | Excerpts and query/word highlight offsets |
 
 All fields except `uid` and `score` are optional. Use ISO date strings such as
 `2024-06-01`; publication-date sorting compares the supplied strings. Match
-`start` is inclusive and `end` is exclusive, using JavaScript string offsets.
+`start` and `end` delimit the query; optional `mark_start` and `mark_end`
+delimit its containing word. Offsets are inclusive at the start and exclusive
+at the end, using JavaScript string offsets. Excerpts use a fixed radius and
+are always displayed with ellipses on both sides.
 Snippets render as text, with the matching range wrapped in `<mark>`.
 
 ### Filtering and sorting

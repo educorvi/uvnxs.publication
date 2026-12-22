@@ -18,7 +18,7 @@
                 ></p>
               </tal:block>
               <tal:block tal:condition="view/text">
-                <button class="vur-header-text-button btn btn-secondary btn-sm collapsed"
+                <button class="vur-header-text-button collapsed"
                         aria-controls="collapseText"
                         aria-expanded="false"
                         type="button"

@@ -2,6 +2,8 @@ export interface SearchMatch {
   snippet: string
   start: number
   end: number
+  mark_start?: number
+  mark_end?: number
 }
 
 export interface SearchResult {

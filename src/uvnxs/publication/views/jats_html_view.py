@@ -51,7 +51,7 @@ _HTML_TEMPLATE = """
                 <span>{download_pdf}</span>
             </a>
             <a class="article-action" href="{webcode_url}">
-                <i class="ph ph-books"></i>
+                <i class="ph ph-shopping-cart"></i>
                 <span>DGUV Medien</span>
             </a>
         </div>
