@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a66 (2026-12-22)
+
+
+### Bug fixes:
+
+- fix migration [#f8eb6c3](https://github.com/educorvi/uvnxs.publication/issues/f8eb6c3)
+
 ## 1.0.0a65 (2026-12-22)
 
 
