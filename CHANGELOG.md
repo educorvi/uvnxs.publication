@@ -9,6 +9,21 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0a65 (2026-12-22)
+
+
+### New features:
+
+- enhance search snippet styling and expand/collapse functionality [#8dc4d59](https://github.com/educorvi/uvnxs.publication/issues/8dc4d59)
+
+
+### Bug fixes:
+
+- styling of show more button [#ca4cbfe](https://github.com/educorvi/uvnxs.publication/issues/ca4cbfe)
+- update color by replacing pink with white and removing unused pink variable [#ccd0b39](https://github.com/educorvi/uvnxs.publication/issues/ccd0b39)
+- update icon for DGUV Medien link from books to shopping cart [#241deb2](https://github.com/educorvi/uvnxs.publication/issues/241deb2)
+- move table styles to data attributes in HTML export [#644fb81](https://github.com/educorvi/uvnxs.publication/issues/644fb81)
+
 ## 1.0.0a64 (2026-12-21)
 
 
