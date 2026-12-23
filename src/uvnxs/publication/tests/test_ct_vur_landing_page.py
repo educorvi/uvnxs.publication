@@ -1,4 +1,5 @@
 from plone import api
+from plone.app.contentlisting.interfaces import IContentListingObject
 from plone.app.testing import setRoles
 from plone.app.testing import TEST_USER_ID
 from plone.base.interfaces.controlpanel import ITypesSchema
@@ -6,6 +7,8 @@ from plone.dexterity.interfaces import IDexterityFTI
 from plone.registry.interfaces import IRegistry
 from uvnxs.publication.content.vur_landing_page import IVurLandingPage
 from uvnxs.publication.testing import INTEGRATION_TESTING
+from uvnxs.publication.views.common_search import get_document_for_article
+from uvnxs.publication.views.common_search import get_documents
 from zope.component import createObject
 from zope.component import getUtility
 from zope.component import queryUtility
@@ -36,6 +39,27 @@ class VurLandingPageIntegrationTest(unittest.TestCase):
         self.assertEqual("vur-landing-page", fti.default_view)
         self.assertEqual("vur-landing-page", fti.immediate_view)
         self.assertEqual(("vur-landing-page",), fti.view_methods)
+
+    def test_get_documents_serializes_articles_from_folder_listing(self):
+        folder = api.content.create(container=self.portal, type="Folder", title="Rubrik")
+        article = api.content.create(
+            container=folder,
+            type="Article",
+            title="Article title",
+            article_id="123",
+        )
+        api.content.create(container=folder, type="Document", title="Other content")
+
+        documents = get_documents([folder])
+
+        self.assertEqual(len(documents), 1)
+        self.assertEqual(documents[0]["article_id"], "123")
+        self.assertEqual(documents[0]["title"], article.title)
+        self.assertEqual(documents[0]["url"], article.absolute_url())
+        self.assertEqual(documents[0]["uid"], api.content.get_uuid(obj=article))
+
+        (brain,) = self.portal.portal_catalog(UID=documents[0]["uid"])
+        self.assertEqual(documents[0], get_document_for_article(IContentListingObject(brain)))
 
     def test_ct_vur_landing_page_selectable_as_default(self):
         registry = getUtility(IRegistry)

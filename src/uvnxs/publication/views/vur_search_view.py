@@ -1,4 +1,5 @@
 from plone import api
+from plone.app.contentlisting.interfaces import IContentListingObject
 from Products.Five.browser import BrowserView
 from Products.ZCTextIndex.ParseTree import ParseError
 from uvnxs.publication.views.common_search import get_document_for_article
@@ -92,7 +93,7 @@ class VuRSearchView(BrowserView):
         documents = []
         uids_result_title = {brain.UID for brain in brain_results_title}
         for brain in brain_results:
-            document = get_document_for_article(brain)
+            document = get_document_for_article(IContentListingObject(brain))
             score = 0
             if document["uid"] in uids_result_title:
                 score += SEARCH_WEIGHTS["vur_title"]

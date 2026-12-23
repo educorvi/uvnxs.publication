@@ -3,6 +3,8 @@ from plone import api
 import re
 import unicodedata
 
+from plone.app.contentlisting.interfaces import IContentListingObject
+
 
 def get_vur_landing_page():
     """Return the VurLandingPage object referenced by the default page property if it exists, otherwise None."""
@@ -39,20 +41,20 @@ def get_vur_folders_paths(vur_landing_page=None):
     return ["/".join(folder.getPhysicalPath()) for folder in vur_folders]
 
 
-def get_document_for_article(brain):
-    """Return a dictionary representation of the given article object."""
-    pub_date = getattr(brain, "pub_date_ausgabedatum", None)
-    pub_date_updated = getattr(brain, "pub_date_aktualisierte_fassung", None)
+def get_document_for_article(item: IContentListingObject):
+    """Serialize an article represented by an IContentListingObject."""
+    pub_date = getattr(item, "pub_date_ausgabedatum", None)
+    pub_date_updated = getattr(item, "pub_date_aktualisierte_fassung", None)
     return {
-        "article_id": brain.article_id or "",
-        "title": brain.Title or "",
+        "article_id": item.article_id or "",
+        "title": item.Title() or "",
         "pub_date": pub_date.isoformat() if pub_date else "",
         "pub_date_updated": pub_date_updated.isoformat() if pub_date_updated else "",
-        "rubrik": brain.journal_title or "",
-        "fachbereich": brain.fachbereich or "",
-        "sachgebiet": brain.sachgebiet or "",
-        "url": brain.getURL(),
-        "uid": brain.UID,
+        "rubrik": item.journal_title or "",
+        "fachbereich": item.fachbereich or "",
+        "sachgebiet": item.sachgebiet or "",
+        "url": item.getURL(),
+        "uid": item.uuid(),
     }
 
 
@@ -60,9 +62,9 @@ def get_documents(folders):
     """Return a list of document dictionaries for all articles in the given folders."""
     documents = []
     for folder in folders:
-        for brain in folder.restrictedTraverse("@@contentlisting")():
-            if getattr(brain, "portal_type", None) == "Article":
-                documents.append(get_document_for_article(brain.getObject()))
+        for item in folder.restrictedTraverse("@@contentlisting")():
+            if item.PortalType() == "Article":
+                documents.append(get_document_for_article(item))
     return documents
 
 
