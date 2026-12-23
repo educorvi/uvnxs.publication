@@ -92,12 +92,11 @@ class VuRSearchView(BrowserView):
         documents = []
         uids_result_title = {brain.UID for brain in brain_results_title}
         for brain in brain_results:
-            article = brain.getObject()
-            document = get_document_for_article(article)
+            document = get_document_for_article(brain)
             score = 0
-            if brain.UID in uids_result_title:
+            if document["uid"] in uids_result_title:
                 score += SEARCH_WEIGHTS["vur_title"]
-            if article.journal_title == VORSCHRIFT_VALUE:
+            if document["rubrik"] == VORSCHRIFT_VALUE:
                 score += SEARCH_WEIGHTS["vorschrift"]
 
             document["score"] = score

@@ -39,20 +39,20 @@ def get_vur_folders_paths(vur_landing_page=None):
     return ["/".join(folder.getPhysicalPath()) for folder in vur_folders]
 
 
-def get_document_for_article(obj):
+def get_document_for_article(brain):
     """Return a dictionary representation of the given article object."""
-    pub_date = getattr(obj, "pub_date_ausgabedatum", None)
-    pub_date_updated = getattr(obj, "pub_date_aktualisierte_fassung", None)
+    pub_date = getattr(brain, "pub_date_ausgabedatum", None)
+    pub_date_updated = getattr(brain, "pub_date_aktualisierte_fassung", None)
     return {
-        "article_id": obj.article_id or "",
-        "title": obj.title or "",
+        "article_id": brain.article_id or "",
+        "title": brain.Title or "",
         "pub_date": pub_date.isoformat() if pub_date else "",
         "pub_date_updated": pub_date_updated.isoformat() if pub_date_updated else "",
-        "rubrik": obj.journal_title or "",
-        "fachbereich": obj.fachbereich or "",
-        "sachgebiet": obj.sachgebiet or "",
-        "url": obj.absolute_url(),
-        "uid": obj.UID(),
+        "rubrik": brain.journal_title or "",
+        "fachbereich": brain.fachbereich or "",
+        "sachgebiet": brain.sachgebiet or "",
+        "url": brain.getURL(),
+        "uid": brain.UID,
     }
 
 
