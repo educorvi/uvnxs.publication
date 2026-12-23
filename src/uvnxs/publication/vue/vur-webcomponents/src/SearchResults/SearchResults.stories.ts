@@ -1,111 +1,117 @@
-import type { Meta, StoryObj } from '@storybook/vue3-vite'
-import SearchResults from './SearchResults.ce.vue'
-import searchFixtures from '../stories/search-results.json'
-import { fachbereicheOptions, sachgebieteOptions, rubrikenOptions } from '../stories/search-options'
+import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import SearchResults from './SearchResults.ce.vue';
+import searchFixtures from '../stories/search-results.json';
+import {
+    fachbereicheOptions,
+    sachgebieteOptions,
+    rubrikenOptions,
+} from '../stories/search-options';
 
-const documents = searchFixtures.map(({ matches, ...document }) => document)
+const documents = searchFixtures.map(({ ...document }) => document);
 const highlightsByEndpoint = new Map(
-  searchFixtures.map(({ url, matches }) => [`${url}/@search_highlights`, matches]),
-)
+    searchFixtures.map(({ url, matches }) => [`${url}/@search_highlights`, matches])
+);
 
 const meta = {
-  title: 'VUR/Search results',
-  component: SearchResults,
-  tags: ['autodocs'],
-  args: {
-    searchResults: JSON.stringify(documents),
-    filterHeading: 'Dokumente filtern',
-    hideRelevance: false,
-    fachbereicheOptions: JSON.stringify(fachbereicheOptions),
-    sachgebieteOptions: JSON.stringify(sachgebieteOptions),
-    rubrikenOptions: JSON.stringify(rubrikenOptions),
-    rubriken: [],
-    fachbereiche: [],
-    sachgebiete: [],
-  },
-  argTypes: {
-    searchResults: { control: 'text' },
-    query: { control: 'text' },
-    filterHeading: { control: 'text' },
-    hideRelevance: { control: 'boolean' },
-    fachbereicheOptions: { control: 'text' },
-    sachgebieteOptions: { control: 'text' },
-    rubrikenOptions: { control: 'text' },
-    rubriken: { control: 'object' },
-    fachbereiche: { control: 'object' },
-    sachgebiete: { control: 'object' },
-  },
-  beforeEach: () => {
-    const originalFetch = window.fetch
-    window.fetch = async (input, init) => {
-      const url = new URL(input instanceof Request ? input.url : input, window.location.href)
-      const method = init?.method ?? (input instanceof Request ? input.method : 'GET')
-      const endpoint = url.origin + url.pathname
-      const highlights = highlightsByEndpoint.get(endpoint)
+    title: 'VUR/Search results',
+    component: SearchResults,
+    tags: ['autodocs'],
+    args: {
+        searchResults: JSON.stringify(documents),
+        filterHeading: 'Dokumente filtern',
+        hideRelevance: false,
+        fachbereicheOptions: JSON.stringify(fachbereicheOptions),
+        sachgebieteOptions: JSON.stringify(sachgebieteOptions),
+        rubrikenOptions: JSON.stringify(rubrikenOptions),
+        rubriken: [],
+        fachbereiche: [],
+        sachgebiete: [],
+    },
+    argTypes: {
+        searchResults: { control: 'text' },
+        query: { control: 'text' },
+        filterHeading: { control: 'text' },
+        hideRelevance: { control: 'boolean' },
+        fachbereicheOptions: { control: 'text' },
+        sachgebieteOptions: { control: 'text' },
+        rubrikenOptions: { control: 'text' },
+        rubriken: { control: 'object' },
+        fachbereiche: { control: 'object' },
+        sachgebiete: { control: 'object' },
+    },
+    beforeEach: () => {
+        const originalFetch = window.fetch;
+        window.fetch = async (input, init) => {
+            const url = new URL(input instanceof Request ? input.url : input, window.location.href);
+            const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
+            const endpoint = url.origin + url.pathname;
+            const highlights = highlightsByEndpoint.get(endpoint);
 
-      if (method.toUpperCase() !== 'GET' || !highlights) {
-        return originalFetch.call(window, input, init)
-      }
+            if (method.toUpperCase() !== 'GET' || !highlights) {
+                return originalFetch.call(window, input, init);
+            }
 
-      const query = (url.searchParams.get('query') ?? url.searchParams.get('SearchableText'))
-        ?.trim()
-        .toLowerCase()
-      const matches = highlights
-        .filter(({ snippet, start, end }) => snippet.slice(start, end).toLowerCase() === query)
-        .map((match) => ({ ...match, mark_start: match.start, mark_end: match.end }))
+            const query = (url.searchParams.get('query') ?? url.searchParams.get('SearchableText'))
+                ?.trim()
+                .toLowerCase();
+            const matches = highlights
+                .filter(
+                    ({ snippet, start, end }) => snippet.slice(start, end).toLowerCase() === query
+                )
+                .map((match) => ({ ...match, mark_start: match.start, mark_end: match.end }));
 
-      const delayMs = 1500 + Math.floor(Math.random() * 4000)
-      await new Promise((resolve) => window.setTimeout(resolve, delayMs))
-      return Response.json({ '@id': endpoint, matches })
-    }
+            const delayMs = 1500 + Math.floor(Math.random() * 4000);
+            await new Promise((resolve) => window.setTimeout(resolve, delayMs));
+            return Response.json({ '@id': endpoint, matches });
+        };
 
-    return () => {
-      window.fetch = originalFetch
-    }
-  },
-  // A fresh mount keeps the imperative multiselect controls in sync with args.
-  render: (args) => ({
-    components: { SearchResults },
-    setup: () => ({ args, storyKey: () => JSON.stringify(args) }),
-    template: '<SearchResults :key="storyKey()" v-bind="args" />',
-  }),
-} satisfies Meta<typeof SearchResults>
-export default meta
-type Story = StoryObj<typeof meta>
-export const Default: Story = {}
+        return () => {
+            window.fetch = originalFetch;
+        };
+    },
+    // A fresh mount keeps the imperative multiselect controls in sync with args.
+    render: (args) => ({
+        components: { SearchResults },
+        setup: () => ({ args, storyKey: () => JSON.stringify(args) }),
+        template: '<SearchResults :key="storyKey()" v-bind="args" />',
+    }),
+} satisfies Meta<typeof SearchResults>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Default: Story = {};
 
 export const WithQuery: Story = {
-  args: { query: 'Taucherarbeiten' },
-}
+    args: { query: 'Taucherarbeiten' },
+};
 
 const paginationDocuments = [
-  ...documents,
-  ...[2, 3].flatMap((copy) =>
-    documents.map((document) => ({
-      ...document,
-      uid: `${document.uid}-${copy}`,
-      title: `${document.title} (${copy})`,
-    })),
-  ),
-].slice(0, 25)
+    ...documents,
+    ...[2, 3].flatMap((copy) =>
+        documents.map((document) => ({
+            ...document,
+            uid: `${document.uid}-${copy}`,
+            title: `${document.title} (${copy})`,
+        }))
+    ),
+].slice(0, 25);
 
 export const Pagination: Story = {
-  args: { searchResults: JSON.stringify(paginationDocuments) },
-}
+    args: { searchResults: JSON.stringify(paginationDocuments) },
+};
 
 export const FolderView: Story = {
-  args: { hideRelevance: true, rubrikenOptions: undefined },
-}
-export const Empty: Story = { args: { searchResults: '[]' } }
-export const Bauwesen: Story = { args: { fachbereiche: ['Bauwesen'] } }
-export const WithoutRubrikFilter: Story = { args: { rubrikenOptions: undefined } }
+    args: { hideRelevance: true, rubrikenOptions: undefined },
+};
+export const Empty: Story = { args: { searchResults: '[]' } };
+export const Bauwesen: Story = { args: { fachbereiche: ['Bauwesen'] } };
+export const WithoutRubrikFilter: Story = { args: { rubrikenOptions: undefined } };
 export const CustomElement: Story = {
-  tags: ['!autodocs'],
-  render: (args) => ({
-    setup: () => ({ args, storyKey: () => JSON.stringify(args) }),
-    template: '<search-results :key="storyKey()" v-bind="args" />',
-  }),
-  beforeEach: async () => {
-    await import('../main.ce')
-  },
-}
+    tags: ['!autodocs'],
+    render: (args) => ({
+        setup: () => ({ args, storyKey: () => JSON.stringify(args) }),
+        template: '<search-results :key="storyKey()" v-bind="args" />',
+    }),
+    beforeEach: async () => {
+        await import('../main.ce');
+    },
+};

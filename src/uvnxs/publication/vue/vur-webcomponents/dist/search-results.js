@@ -3510,7 +3510,7 @@ var as = ["variant", "label"], os = /* @__PURE__ */ ir({
 	let n = e.__vccOpts || e;
 	for (let [e, r] of t) n[e] = r;
 	return n;
-}, ws = /*#__PURE__*/ Cs(Ss, [["__scopeId", "data-v-c33324e6"]]), Ts = ["id", "for"], Es = [
+}, ws = /*#__PURE__*/ Cs(Ss, [["__scopeId", "data-v-58c855ec"]]), Ts = ["id", "for"], Es = [
 	"input-id",
 	"labelledby",
 	".options",
@@ -3638,14 +3638,14 @@ var as = ["variant", "label"], os = /* @__PURE__ */ ir({
 			}, "Ausgabedatum", 8, Bs)
 		], 512), [[qo, r.value]])])])]));
 	}
-}), [["__scopeId", "data-v-a484c582"]]);
+}), [["__scopeId", "data-v-5d754ae1"]]);
 // src/helpers.ts
 function Hs(e, t) {
 	return t.some((t) => e.includes(t));
 }
-// src/components/Pagination.vue?vue&type=script&setup=true&lang.ts
+// src/components/PaginationWidget.vue?vue&type=script&setup=true&lang.ts
 var Us = [".totalPages", ".currentPage"], Ws = /*#__PURE__*/ Cs(/* @__PURE__ */ ir({
-	__name: "Pagination",
+	__name: "PaginationWidget",
 	props: /*@__PURE__*/ Lr({ totalPages: {} }, {
 		modelValue: { required: !0 },
 		modelModifiers: {}
@@ -3668,7 +3668,7 @@ var Us = [".totalPages", ".currentPage"], Ws = /*#__PURE__*/ Cs(/* @__PURE__ */ 
 			"on:pageChange": r
 		}, null, 40, Us)) : ca("", !0);
 	}
-}), [["__scopeId", "data-v-68b70dc6"]]), Gs = {
+}), [["__scopeId", "data-v-c587d6ec"]]), Gs = {
 	class: "vur-documents-list",
 	"aria-label": "Suchergebnisse",
 	id: "vur-search-results"

@@ -1,9 +1,9 @@
-export {}
+export {};
 
 declare global {
-  interface Window {
-    uvnxstheme?: {
-      initMultiSelect: (root: HTMLElement) => () => void
+    interface Window {
+        uvnxstheme?: {
+            initMultiSelect: (root: HTMLElement) => () => void;
+        };
     }
-  }
 }
