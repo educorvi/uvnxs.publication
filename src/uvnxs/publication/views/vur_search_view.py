@@ -78,8 +78,6 @@ class VuRSearchView(BrowserView):
             # An exact Webcode match wins, no further searching needed.
             brain_results = catalog(portal_type="Article", webcode=query, path=search_paths)
             if len(brain_results) == 0:
-                # No exact Webcode match, continue with fulltext search
-                fulltext_search = True
                 brain_results = catalog(portal_type="Article", vur_fulltext=query, path=search_paths)
                 brain_results_title = catalog(portal_type="Article", vur_title=query, path=search_paths)
         elif subjects:
@@ -96,12 +94,7 @@ class VuRSearchView(BrowserView):
         for brain in brain_results:
             article = brain.getObject()
             document = get_document_for_article(article)
-            if fulltext_search:
-                document["matches"] = get_text_matches(article.SearchableFullText(), query)
-            else:
-                document["matches"] = []
             score = 0
-            score += SEARCH_WEIGHTS["vur_fulltext"] * len(document["matches"])
             if brain.UID in uids_result_title:
                 score += SEARCH_WEIGHTS["vur_title"]
             if article.journal_title == VORSCHRIFT_VALUE:

@@ -5,7 +5,7 @@ import SearchFilters from './SearchFilters.vue'
 import {
   filterIds,
   type FilterSelections,
-  type SearchFilter,
+  type SearchFilter, type SearchMatch,
   type SearchResult,
   type SortBy,
 } from './types'
@@ -26,6 +26,7 @@ const props = withDefaults(
     rubriken?: string[]
     fachbereiche?: string[]
     sachgebiete?: string[]
+    query?: string
   }>(),
   {
     searchResults: '[]',
@@ -135,9 +136,11 @@ watch(totalPages, (count) => {
 
 const paginatedResults = computed(() => filteredResults.value.slice((page.value - 1) * paginationSize.value, page.value * paginationSize.value));
 
-watch(page,() => {
+watch(page, () => {
   document.getElementById("vur-search-results")?.scrollIntoView({behavior: "smooth"})
 })
+
+const matches = ref<Record<string, SearchMatch[]>>({})
 </script>
 
 <template>
@@ -156,8 +159,11 @@ watch(page,() => {
       :key="doc.uid"
       :doc="doc"
       :expanded="expandedResults.has(doc)"
+      :query="query"
+      :matches="matches[doc.uid]"
       @expand="expandedResults.add(doc)"
       @collapse="expandedResults.delete(doc)"
+      @updateMatches="(uid,res_matches) => {matches[uid] = res_matches}"
     />
     <Pagination v-if="totalPages>1" v-model="page" :total-pages="totalPages"/>
   </section>

@@ -9,7 +9,7 @@ export async function loadDguvComponents(waitFor: string | string[]) {
       return;
     }
   }
-  // @ts-ignore
+  // @ts-expect-error Import Dguv Elements without proper typing
   await import('@untrouble/dguv-angular-elements/dist/bundle/dguv-elements.js');
   if (typeof waitFor === 'string') {
     await customElements.whenDefined(waitFor)

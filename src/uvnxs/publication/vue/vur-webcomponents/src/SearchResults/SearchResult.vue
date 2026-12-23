@@ -1,8 +1,20 @@
 <script setup lang="ts">
-import type { SearchResult } from './types'
+import type {SearchMatch, SearchResult} from './types'
+import {onBeforeUnmount, onMounted, ref, watch} from 'vue';
+import LoadingIndicator from "../components/LoadingIndicator.vue";
 
-defineProps<{ doc: SearchResult; expanded: boolean }>()
-defineEmits<{ expand: []; collapse: [] }>()
+const props = defineProps<{
+  expanded: boolean;
+  query?: string,
+  doc: SearchResult,
+  matches?: SearchMatch[]
+}>()
+const emit = defineEmits<{
+  updateMatches: [uid: string, matches: SearchMatch[]],
+  expand: []; collapse: []
+}>()
+
+const loadingMatches = ref(false)
 
 function formatDate(dateString: string) {
   return new Date(dateString).toLocaleDateString('de-DE', {
@@ -11,6 +23,50 @@ function formatDate(dateString: string) {
     day: '2-digit',
   })
 }
+
+
+let currentRequest: AbortController | undefined
+
+async function getMatches() {
+  currentRequest?.abort()
+  loadingMatches.value = false
+
+  const { query, doc, matches } = props
+  if (!query || matches) return
+
+  const request = new AbortController()
+  currentRequest = request
+  const showIndicator = setTimeout(() => {
+    if (!request.signal.aborted) loadingMatches.value = true
+  }, 200)
+
+  try {
+    const res = await fetch(new URL(`@search_highlights?query=${query}`, doc.url + '/'), {
+      headers: { Accept: 'application/json' },
+      signal: request.signal,
+    })
+    if (!res.ok) {
+      console.error('Failed to get highlights', res)
+      return
+    }
+
+    const data = await res.json()
+    if (!request.signal.aborted) emit('updateMatches', doc.uid, data.matches)
+  } catch (error) {
+    if (!request.signal.aborted) console.error('Failed to get highlights', error)
+  } finally {
+    clearTimeout(showIndicator)
+    if (currentRequest === request) {
+      currentRequest = undefined
+      loadingMatches.value = false
+    }
+  }
+}
+
+onBeforeUnmount(() => currentRequest?.abort())
+
+onMounted(getMatches)
+watch([() => props.query, () => props.doc.uid], getMatches)
 </script>
 
 <template>
@@ -31,33 +87,42 @@ function formatDate(dateString: string) {
         </div>
       </div>
     </a>
-    <div v-if="doc.matches?.length" class="vur-documents-list__matches">
-      <p
-        v-for="(match, index) in doc.matches"
-        :key="index"
-        :hidden="index >= 3 && !expanded"
-        class="vur-documents-list__snippet"
-      >
-        <span>... </span>
-        <span>{{ match.snippet.substring(0, match.mark_start ?? match.start) }}</span>
-        <mark>
-          {{ match.snippet.substring(match.mark_start ?? match.start, match.start) }}<strong>{{ match.snippet.substring(match.start, match.end) }}</strong>{{ match.snippet.substring(match.end, match.mark_end ?? match.end) }}
-        </mark>
-        <span>{{ match.snippet.substring(match.mark_end ?? match.end) }}</span>
-        <span> ...</span>
-      </p>
-      <button
-        v-if="doc.matches.length > 3"
-        type="button"
-        class="vur-documents-list__show-more"
-        @click="expanded ? $emit('collapse') : $emit('expand')"
-      >
-        <i v-if="!expanded" class="ph ph-caret-down"></i>
-        <i v-else class="ph ph-caret-up"></i>
-        <span v-if="!expanded">{{ doc.matches.length - 3 }} weitere Fundstellen anzeigen</span>
-        <span v-else>Weniger anzeigen</span>
-      </button>
+    <div v-if="loadingMatches" class="vur-documents-list__load-results">
+      <LoadingIndicator variant="typing"/>
     </div>
+    <Transition name="highlights">
+      <div v-if="matches?.length" class="vur-documents-list__matches">
+        <p
+          v-for="(match, index) in matches"
+          :key="JSON.stringify(match)"
+          :hidden="index >= 3 && !expanded"
+          class="vur-documents-list__snippet"
+        >
+          <span>... </span>
+          <span>{{ match.snippet.substring(0, match.mark_start ?? match.start) }}</span>
+          <mark>
+            {{
+              match.snippet.substring(match.mark_start ?? match.start, match.start)
+            }}<strong>{{
+              match.snippet.substring(match.start, match.end)
+            }}</strong>{{ match.snippet.substring(match.end, match.mark_end ?? match.end) }}
+          </mark>
+          <span>{{ match.snippet.substring(match.mark_end ?? match.end) }}</span>
+          <span> ...</span>
+        </p>
+        <button
+          v-if="matches.length > 3"
+          type="button"
+          class="vur-documents-list__show-more"
+          @click="expanded ? emit('collapse') : emit('expand')"
+        >
+          <i v-if="!expanded" class="ph ph-caret-down"></i>
+          <i v-else class="ph ph-caret-up"></i>
+          <span v-if="!expanded">{{ matches.length - 3 }} weitere Fundstellen anzeigen</span>
+          <span v-else>Weniger anzeigen</span>
+        </button>
+      </div>
+    </Transition>
   </div>
 </template>
 
@@ -99,8 +164,19 @@ function formatDate(dateString: string) {
   gap: var(--space-l, 1.5rem);
 }
 
-.vur-documents-list__matches {
+.vur-documents-list__matches, .vur-documents-list__load-results {
   padding: 0 var(--space-m, 1rem) var(--space-l2, 2rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .highlights-enter-active {
+    transition: opacity 200ms ease-out, transform 200ms ease-out;
+  }
+
+  .highlights-enter-from {
+    opacity: 0;
+    transform: translateY(0.25rem);
+  }
 }
 
 .vur-documents-list__matches .vur-documents-list__snippet {
@@ -108,7 +184,7 @@ function formatDate(dateString: string) {
   padding: var(--space-s, 0.5rem) 0;
 }
 
-.vur-documents-list__show-more  {
+.vur-documents-list__show-more {
   margin-top: var(--space-l2, 2rem);
   height: auto;
   min-height: 0;

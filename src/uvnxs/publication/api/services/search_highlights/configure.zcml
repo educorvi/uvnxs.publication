@@ -1,0 +1,15 @@
+<configure
+  xmlns="http://namespaces.zope.org/zope"
+  xmlns:plone="http://namespaces.plone.org/plone">
+
+  <adapter factory=".get.SearchHighlights" name="search_highlights"/>
+
+  <plone:service
+    method="GET"
+    for="uvnxs.publication.content.article.IArticle"
+    factory=".get.SearchHighlightsGet"
+    name="@search_highlights"
+    permission="zope2.View"
+    />
+
+</configure>

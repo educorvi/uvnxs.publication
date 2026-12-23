@@ -92,6 +92,7 @@
                             fachbereiche-options view/fachbereiche_json;
                             sachgebiete-options view/sachgebiete_json;
                             rubriken-options view/rubriken_json;
+                            query view/query;
                           "></search-results>
         </tal:block>
       </div>

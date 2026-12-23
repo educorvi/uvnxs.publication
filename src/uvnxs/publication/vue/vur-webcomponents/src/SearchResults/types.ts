@@ -15,7 +15,6 @@ export interface SearchResult {
   rubrik?: string
   fachbereich?: string
   sachgebiet?: string
-  matches?: SearchMatch[]
   score?: number
   uid: string
 }

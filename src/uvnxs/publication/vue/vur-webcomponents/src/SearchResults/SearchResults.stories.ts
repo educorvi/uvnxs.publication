@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import SearchResults from './SearchResults.ce.vue'
-import documents from '../stories/search-results.json'
+import searchFixtures from '../stories/search-results.json'
 import { fachbereicheOptions, sachgebieteOptions, rubrikenOptions } from '../stories/search-options'
+
+const documents = searchFixtures.map(({ matches, ...document }) => document)
+const highlightsByEndpoint = new Map(
+  searchFixtures.map(({ url, matches }) => [`${url}/@search_highlights`, matches]),
+)
 
 const meta = {
   title: 'VUR/Search results',
@@ -20,6 +25,7 @@ const meta = {
   },
   argTypes: {
     searchResults: { control: 'text' },
+    query: { control: 'text' },
     filterHeading: { control: 'text' },
     hideRelevance: { control: 'boolean' },
     fachbereicheOptions: { control: 'text' },
@@ -28,6 +34,34 @@ const meta = {
     rubriken: { control: 'object' },
     fachbereiche: { control: 'object' },
     sachgebiete: { control: 'object' },
+  },
+  beforeEach: () => {
+    const originalFetch = window.fetch
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : input, window.location.href)
+      const method = init?.method ?? (input instanceof Request ? input.method : 'GET')
+      const endpoint = url.origin + url.pathname
+      const highlights = highlightsByEndpoint.get(endpoint)
+
+      if (method.toUpperCase() !== 'GET' || !highlights) {
+        return originalFetch.call(window, input, init)
+      }
+
+      const query = (url.searchParams.get('query') ?? url.searchParams.get('SearchableText'))
+        ?.trim()
+        .toLowerCase()
+      const matches = highlights
+        .filter(({ snippet, start, end }) => snippet.slice(start, end).toLowerCase() === query)
+        .map((match) => ({ ...match, mark_start: match.start, mark_end: match.end }))
+
+      const delayMs = 1500 + Math.floor(Math.random() * 4000)
+      await new Promise((resolve) => window.setTimeout(resolve, delayMs))
+      return Response.json({ '@id': endpoint, matches })
+    }
+
+    return () => {
+      window.fetch = originalFetch
+    }
   },
   // A fresh mount keeps the imperative multiselect controls in sync with args.
   render: (args) => ({
@@ -39,6 +73,10 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
+
+export const WithQuery: Story = {
+  args: { query: 'Taucherarbeiten' },
+}
 
 const paginationDocuments = [
   ...documents,
