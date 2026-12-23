@@ -1,1 +1,0 @@
-paginate search results

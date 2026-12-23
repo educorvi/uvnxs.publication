@@ -1,1 +1,0 @@
-ensure downloaded PDF blob is created with correct MIME type (fixes iOS bug)

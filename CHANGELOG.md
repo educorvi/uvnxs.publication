@@ -9,6 +9,31 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.0 (2026-12-23)
+
+
+### New features:
+
+- lazy load matches in search results [#af0b334](https://github.com/educorvi/uvnxs.publication/issues/af0b334)
+- paginate search results [#664e7c1](https://github.com/educorvi/uvnxs.publication/issues/664e7c1)
+
+
+### Bug fixes:
+
+- animate the opening of 'show more results' [#47b0925](https://github.com/educorvi/uvnxs.publication/issues/47b0925)
+- ensure downloaded PDF blob is created with correct MIME type (fixes iOS bug) [#0042cb9](https://github.com/educorvi/uvnxs.publication/issues/0042cb9)
+- update search result expansion label [#dadf7fa](https://github.com/educorvi/uvnxs.publication/issues/dadf7fa)
+- remove 'Muster-' from VORSCHRIFT_VALUE to fix search ranking [#6fe8d1c](https://github.com/educorvi/uvnxs.publication/issues/6fe8d1c)
+
+
+### Internal:
+
+- lint and format vue components [#1a459fd](https://github.com/educorvi/uvnxs.publication/issues/1a459fd)
+- add Storybook CLI lockfile [#accdfe6](https://github.com/educorvi/uvnxs.publication/issues/accdfe6)
+- update deps of vue components [#2cc1882](https://github.com/educorvi/uvnxs.publication/issues/2cc1882)
+- refactor search to use brains [#14fe0f5](https://github.com/educorvi/uvnxs.publication/issues/14fe0f5)
+- cleanup issues from new feature [#1673123](https://github.com/educorvi/uvnxs.publication/issues/1673123)
+
 ## 1.0.0a66 (2026-12-22)
 
 
