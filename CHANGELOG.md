@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.2 (2026-12-23)
+
+
+### Bug fixes:
+
+- improve pagination for many pages [#c114d7c](https://github.com/educorvi/uvnxs.publication/issues/c114d7c)
+
 ## 1.0.1 (2026-12-23)
 
 
