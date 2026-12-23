@@ -39,6 +39,22 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = {}
+
+const paginationDocuments = [
+  ...documents,
+  ...[2, 3].flatMap((copy) =>
+    documents.map((document) => ({
+      ...document,
+      uid: `${document.uid}-${copy}`,
+      title: `${document.title} (${copy})`,
+    })),
+  ),
+].slice(0, 25)
+
+export const Pagination: Story = {
+  args: { searchResults: JSON.stringify(paginationDocuments) },
+}
+
 export const FolderView: Story = {
   args: { hideRelevance: true, rubrikenOptions: undefined },
 }

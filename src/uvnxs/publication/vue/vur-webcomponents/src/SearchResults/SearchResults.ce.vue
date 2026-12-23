@@ -10,6 +10,7 @@ import {
   type SortBy,
 } from './types'
 import {includesAny} from "../helpers.ts";
+import Pagination from "../components/Pagination.vue";
 
 // Supply JSON via the search-results attribute or searchResults property.
 // External filter controls supply their selections as array properties.
@@ -123,6 +124,20 @@ const filteredResults = computed(() => {
       }
     })
 })
+
+const paginationSize = ref(10)
+const page = ref(1)
+const totalPages = computed(() => Math.ceil(filteredResults.value.length / paginationSize.value))
+
+watch(totalPages, (count) => {
+  page.value = Math.min(page.value, Math.max(1, count))
+})
+
+const paginatedResults = computed(() => filteredResults.value.slice((page.value - 1) * paginationSize.value, page.value * paginationSize.value));
+
+watch(page,() => {
+  document.getElementById("vur-search-results")?.scrollIntoView({behavior: "smooth"})
+})
 </script>
 
 <template>
@@ -135,14 +150,15 @@ const filteredResults = computed(() => {
     :filtered-count="filteredResults.length"
     @selection-change="selectedFilters = $event"
   />
-  <section class="vur-documents-list" aria-label="Suchergebnisse">
+  <section class="vur-documents-list" aria-label="Suchergebnisse" id="vur-search-results">
     <SearchResultItem
-      v-for="doc in filteredResults"
+      v-for="doc in paginatedResults"
       :key="doc.uid"
       :doc="doc"
       :expanded="expandedResults.has(doc)"
       @expand="expandedResults.add(doc)"
       @collapse="expandedResults.delete(doc)"
     />
+    <Pagination v-if="totalPages>1" v-model="page" :total-pages="totalPages"/>
   </section>
 </template>

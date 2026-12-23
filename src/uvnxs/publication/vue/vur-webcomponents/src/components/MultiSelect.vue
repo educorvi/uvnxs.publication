@@ -4,7 +4,7 @@ import {loadDguvComponents} from "./load-dguv-components.ts";
 
 const ready = ref(false)
 onMounted(async () => {
-  await loadDguvComponents()
+  await loadDguvComponents('dguv-multi-select')
   ready.value = true
 })
 

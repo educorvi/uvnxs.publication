@@ -19,7 +19,7 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@untrouble/dguv-angular-elements": "^22.0.2",
+    "@untrouble/dguv-angular-elements": "^22.1.0",
     "vue": "^3.5.42"
   },
   "devDependencies": {

@@ -2019,17 +2019,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@untrouble/dguv-angular-elements@npm:^22.0.2":
-  version: 22.0.2
-  resolution: "@untrouble/dguv-angular-elements@npm:22.0.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40untrouble%2Fdguv-angular-elements%2F22.0.2%2F305c9778f1bb322cbd5b8e15b797bb787fce943e"
+"@untrouble/dguv-angular-elements@npm:^22.1.0":
+  version: 22.1.0
+  resolution: "@untrouble/dguv-angular-elements@npm:22.1.0::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40untrouble%2Fdguv-angular-elements%2F22.1.0%2F7e27eee58f38696acfb26fb3a91f51264f2966c7"
   dependencies:
     tslib: "npm:^2.8.0"
   peerDependencies:
     "@angular/common": ^22.0.0
     "@angular/core": ^22.0.0
     "@angular/forms": ^22.0.0
-    "@untrouble/dguv-vanilla-sass": ^0.36.2
-  checksum: 10c0/ee76659169b4c3006101fae22c511371a34ec13a5119145dbdff1fe3d81921b082df37e1528d3cb2225db845f00c048a0b8ece2df8a464047ff0f15597240807
+    "@untrouble/dguv-vanilla-sass": ^0.36.4
+  checksum: 10c0/97e3ab23163de5484ee5f1c24ee203a5a53c5408e64d9bee5c3491f5806d17199b778a0a902a192c3f61beace92d96510607f3b453b9455099a330247268f310
   languageName: node
   linkType: hard
 
@@ -5523,7 +5523,7 @@ __metadata:
     "@storybook/vue3-vite": "npm:^10.6.7"
     "@tsconfig/node24": "npm:^24.0.5"
     "@types/node": "npm:^24.13.4"
-    "@untrouble/dguv-angular-elements": "npm:^22.0.2"
+    "@untrouble/dguv-angular-elements": "npm:^22.1.0"
     "@untrouble/dguv-vanilla-sass": "npm:0.36.0"
     "@vitejs/plugin-vue": "npm:^6.0.8"
     "@vue/eslint-config-typescript": "npm:^14.9.0"
