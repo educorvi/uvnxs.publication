@@ -11,7 +11,6 @@ const config: StorybookConfig = {
     },
   },
   core: { disableTelemetry: true },
-  features: { experimentalDocgenServer: true },
   async viteFinal(config) {
     // Keep library build settings and production-only defines out of development.
     config.server = {
