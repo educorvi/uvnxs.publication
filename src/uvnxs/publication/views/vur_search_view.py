@@ -23,7 +23,7 @@ SEARCH_WEIGHTS = {
     "vur_title": 100,
     "vur_fulltext": 1,
 }
-VORSCHRIFT_VALUE = "Muster-DGUV Vorschrift"
+VORSCHRIFT_VALUE = "DGUV Vorschrift"
 
 
 @implementer(IVuRSearchView)
