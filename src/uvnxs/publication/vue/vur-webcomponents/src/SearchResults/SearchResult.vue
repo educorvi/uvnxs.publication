@@ -92,25 +92,53 @@ watch([() => props.query, () => props.doc.uid], getMatches);
         </div>
         <Transition name="highlights">
             <div v-if="matches?.length" class="vur-documents-list__matches">
-                <p
-                    v-for="(match, index) in matches"
-                    :key="JSON.stringify(match)"
-                    :hidden="index >= 3 && !expanded"
-                    class="vur-documents-list__snippet"
+                <Transition
+                    v-for="group in [
+                        { key: 'preview', matches: matches.slice(0, 3) },
+                        { key: 'additional', matches: matches.slice(3) },
+                    ]"
+                    :key="group.key"
+                    name="additional-matches"
                 >
-                    <span>... </span>
-                    <span>{{ match.snippet.substring(0, match.mark_start ?? match.start) }}</span>
-                    <mark>
-                        {{ match.snippet.substring(match.mark_start ?? match.start, match.start)
-                        }}<strong>{{ match.snippet.substring(match.start, match.end) }}</strong
-                        >{{ match.snippet.substring(match.end, match.mark_end ?? match.end) }}
-                    </mark>
-                    <span>{{ match.snippet.substring(match.mark_end ?? match.end) }}</span>
-                    <span> ...</span>
-                </p>
+                    <div v-if="group.key === 'preview' || (expanded && group.matches.length)">
+                        <div>
+                            <p
+                                v-for="match in group.matches"
+                                :key="JSON.stringify(match)"
+                                class="vur-documents-list__snippet"
+                            >
+                                <span>... </span>
+                                <span>{{
+                                    match.snippet.substring(0, match.mark_start ?? match.start)
+                                }}</span>
+                                <mark>
+                                    {{
+                                        match.snippet.substring(
+                                            match.mark_start ?? match.start,
+                                            match.start
+                                        )
+                                    }}<strong>{{
+                                        match.snippet.substring(match.start, match.end)
+                                    }}</strong
+                                    >{{
+                                        match.snippet.substring(
+                                            match.end,
+                                            match.mark_end ?? match.end
+                                        )
+                                    }}
+                                </mark>
+                                <span>{{
+                                    match.snippet.substring(match.mark_end ?? match.end)
+                                }}</span>
+                                <span> ...</span>
+                            </p>
+                        </div>
+                    </div>
+                </Transition>
                 <button
                     v-if="matches.length > 3"
                     type="button"
+                    :aria-expanded="expanded"
                     class="vur-documents-list__show-more"
                     @click="expanded ? emit('collapse') : emit('expand')"
                 >
@@ -170,6 +198,24 @@ watch([() => props.query, () => props.doc.uid], getMatches);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+    .additional-matches-enter-active,
+    .additional-matches-leave-active {
+        display: grid;
+        grid-template-rows: 1fr;
+        transition: grid-template-rows 200ms ease;
+    }
+
+    .additional-matches-enter-from,
+    .additional-matches-leave-to {
+        grid-template-rows: 0fr;
+    }
+
+    .additional-matches-enter-active > div,
+    .additional-matches-leave-active > div {
+        min-height: 0;
+        overflow: hidden;
+    }
+
     .highlights-enter-active {
         transition:
             opacity 200ms ease-out,
