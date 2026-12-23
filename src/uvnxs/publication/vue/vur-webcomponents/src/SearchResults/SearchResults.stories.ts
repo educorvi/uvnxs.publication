@@ -31,6 +31,7 @@ const meta = {
     argTypes: {
         searchResults: { control: 'text' },
         query: { control: 'text' },
+        pageSize: { control: 'text' },
         filterHeading: { control: 'text' },
         hideRelevance: { control: 'boolean' },
         fachbereicheOptions: { control: 'text' },
@@ -98,6 +99,10 @@ const paginationDocuments = [
 
 export const Pagination: Story = {
     args: { searchResults: JSON.stringify(paginationDocuments) },
+};
+
+export const CustomPageSize: Story = {
+    args: { pageSize: '4' },
 };
 
 export const ManyPages: Story = {

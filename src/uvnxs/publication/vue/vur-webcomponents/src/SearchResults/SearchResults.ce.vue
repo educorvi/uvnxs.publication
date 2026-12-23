@@ -28,6 +28,7 @@ const props = withDefaults(
         fachbereiche?: string[];
         sachgebiete?: string[];
         query?: string;
+        pageSize?: string;
     }>(),
     {
         searchResults: '[]',
@@ -37,6 +38,7 @@ const props = withDefaults(
         rubriken: () => [],
         fachbereiche: () => [],
         sachgebiete: () => [],
+        pageSize: "10"
     }
 );
 
@@ -135,7 +137,7 @@ const filteredResults = computed(() => {
         });
 });
 
-const paginationSize = ref(10);
+const paginationSize = computed(() => Number.parseInt(props.pageSize));
 const page = ref(1);
 const totalPages = computed(() => Math.ceil(filteredResults.value.length / paginationSize.value));
 
