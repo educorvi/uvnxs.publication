@@ -25,7 +25,7 @@
                         data-bs-target="#collapseText"
                         data-bs-toggle="collapse"
                 >
-                  <span class="label-collapsed">Mehr anzeigen</span>
+                  <span class="label-collapsed">Mehr erfahren</span>
                   <span class="label-expanded">Weniger anzeigen</span>
                 </button>
               </tal:block>
