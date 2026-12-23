@@ -41,7 +41,9 @@ async function getMatches() {
     }, 200);
 
     try {
-        const res = await fetch(new URL(`@search_highlights?query=${query}`, doc.url + '/'), {
+        const url = new URL('@search_highlights', doc.url + '/');
+        url.searchParams.set('query', query);
+        const res = await fetch(url, {
             headers: { Accept: 'application/json' },
             signal: request.signal,
         });

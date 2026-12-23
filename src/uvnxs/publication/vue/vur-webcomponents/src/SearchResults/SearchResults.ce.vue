@@ -174,12 +174,12 @@ const matches = ref<Record<string, SearchMatch[]>>({});
             :doc="doc"
             :expanded="expandedResults.has(doc)"
             :query="query"
-            :matches="matches[doc.uid]"
+            :matches="matches[doc.uid+query]"
             @expand="expandedResults.add(doc)"
             @collapse="expandedResults.delete(doc)"
             @updateMatches="
                 (uid, res_matches) => {
-                    matches[uid] = res_matches;
+                    matches[uid+query] = res_matches;
                 }
             "
         />
