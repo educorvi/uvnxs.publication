@@ -60,7 +60,7 @@ document.querySelectorAll('.article-action[download]').forEach((button) => {
         )
       }
 
-      const blob = await response.blob()
+      const blob = new Blob([await response.blob()], {type: 'application/pdf'})
       const objectUrl = URL.createObjectURL(blob)
       const downloadLink = document.createElement('a')
 
