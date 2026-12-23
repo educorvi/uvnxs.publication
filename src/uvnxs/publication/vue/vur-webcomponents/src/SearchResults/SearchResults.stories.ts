@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite';
+import { expect, userEvent, within } from 'storybook/test';
 import SearchResults from './SearchResults.ce.vue';
 import searchFixtures from '../stories/search-results.json';
 import {
@@ -97,6 +98,56 @@ const paginationDocuments = [
 
 export const Pagination: Story = {
     args: { searchResults: JSON.stringify(paginationDocuments) },
+};
+
+export const ManyPages: Story = {
+    args: {
+        searchResults: JSON.stringify(
+            Array.from({ length: 45 }, (_, index) =>
+                documents.map((document) => ({
+                    ...document,
+                    score: 1,
+                    uid: `${document.uid}-${index + 1}`,
+                    title: `${document.title} (${index + 1})`,
+                }))
+            ).flat()
+        ),
+    },
+    play: async ({ canvasElement }) => {
+        const canvas = within(canvasElement);
+        const pagination = within(canvas.getByRole('navigation', { name: 'Seitennavigation' }));
+        const first = pagination.getByRole('button', { name: 'Erste Seite' });
+        const previous = pagination.getByRole('button', { name: 'Vorherige Seite' });
+        const next = pagination.getByRole('button', { name: 'Nächste Seite' });
+        const last = pagination.getByRole('button', { name: 'Letzte Seite' });
+
+        await expect(first).toBeDisabled();
+        await expect(previous).toBeDisabled();
+        await expect(pagination.getByText('…')).toBeVisible();
+        await userEvent.click(pagination.getByRole('button', { name: 'Seite 5' }));
+        await userEvent.click(next);
+        await expect(pagination.getByRole('button', { name: 'Seite 6' })).toHaveAttribute(
+            'aria-current',
+            'page'
+        );
+        await expect(pagination.getAllByText('…')).toHaveLength(2);
+        await expect(canvas.getByRole('heading', { name: 'Taucher-Dienstbuch (6)' })).toBeVisible();
+
+        await userEvent.click(last);
+        await expect(pagination.getByRole('button', { name: 'Seite 45' })).toHaveAttribute(
+            'aria-current',
+            'page'
+        );
+        await expect(next).toBeDisabled();
+        await expect(last).toBeDisabled();
+        await userEvent.click(previous);
+        await expect(pagination.getByRole('button', { name: 'Seite 44' })).toHaveAttribute(
+            'aria-current',
+            'page'
+        );
+        await userEvent.click(first);
+        await expect(first).toBeDisabled();
+    },
 };
 
 export const FolderView: Story = {
