@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 1.0.1 (2026-12-23)
+
+
+### Bug fixes:
+
+- fix error in landing page [#30b6353](https://github.com/educorvi/uvnxs.publication/issues/30b6353)
+
 ## 1.0.0 (2026-12-23)
 
 
